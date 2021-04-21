@@ -61,6 +61,7 @@ export default {
     postRecord() {
       let Formdata = {};
       Object.assign(Formdata, this.basicdata, this.imgsdata, this.maindata);
+      console.log(Formdata)
       let recordData = {
         BookID: this.requestData.BookID,
         InspectionID: Formdata[0],
@@ -100,18 +101,18 @@ export default {
         FanNormal: Formdata.MaintainRecord.WorkCheck,
         PM25: Formdata.MaintainRecord.WorkCheck_text
       };
-      axios
-        .post(RecordInspection, recordData, {
-          headers: {
-            JSESSIONID: vue.$cookies.get("JSESSIONID")
-          }
-        })
-        .then(res => {
-          console.log(res.data);
-        })
-        .catch(error => {
-          console.error(error);
-        });
+      // axios
+      //   .post(RecordInspection, recordData, {
+      //     headers: {
+      //       JSESSIONID: vue.$cookies.get("JSESSIONID")
+      //     }
+      //   })
+      //   .then(res => {
+      //     console.log(res.data);
+      //   })
+      //   .catch(error => {
+      //     console.error(error);
+      //   });
     }
   },
   async created() {

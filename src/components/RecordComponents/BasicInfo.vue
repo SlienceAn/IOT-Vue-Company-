@@ -1,27 +1,6 @@
 <template>
   <div>
     <header>巡檢基本資料</header>
-    <!-- <form class="form-row">
-      <div class="form-group col-lg-4" v-for="(item, index) in newbasic.information" :key="index">
-        <label for="exampleInputEmail1">{{ item.title }}</label>
-        <input
-          type="text"
-          class="form-control"
-          aria-describedby="emailHelp"
-          v-model="basicContent[index]"
-          :disabled="item.disabled"
-        />
-      </div>
-      <div class="form-group col-lg-3">
-        <label for="weather">天氣</label>
-        <select name id="weather" class="form-control" v-model="basicContent[7]">
-          <option value="1">晴</option>
-          <option value="2">陰</option>
-          <option value="3">雨</option>
-        </select>
-      </div>
-    </form> -->
-    <!--------------------------->
     <form class="form-row">
       <div
         class="form-group col-lg-4"
@@ -36,6 +15,19 @@
           v-model="basicOtherData[key]"
           :disabled="key !== 'InspectionID' ? true : false"
         />
+      </div>
+      <div class="form-group col-lg-4">
+        <label for="weather">天氣</label>
+        <select
+          name
+          id="weather"
+          class="form-control"
+          v-model="basicContent[7]"
+        >
+          <option value="1">晴</option>
+          <option value="2">陰</option>
+          <option value="3">雨</option>
+        </select>
       </div>
       <div class="form-group col-lg-4">
         <label>設備型號</label>

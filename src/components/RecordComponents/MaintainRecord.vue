@@ -325,11 +325,11 @@ export default {
             Other:"",
             title: "設備電源接續現況",
             options: [
-              { id: 1 ,value: "燈桿線路正常供電" },
+              { id: 1 ,value: "燈桿線路正常供應" },
               { id: 2 ,value: "燈桿漏電斷路器跳電" },
               { id: 3 ,value: "燈桿總電源開關跳電" },
-              { id: 4 ,value: "道路施工,現場斷電" },
-              { id: 5 ,value: "燈感故障斷電" },
+              { id: 4 ,value: "道路施工使現場斷電" },
+              { id: 5 ,value: "燈桿故障斷電" },
               { id: 6 ,value: "其他" },
             ]
           },
