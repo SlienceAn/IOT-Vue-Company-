@@ -5,7 +5,12 @@
         <strong>ㄧ、周圍環境描述</strong>
       </div>
       <div class="card-body">
-        <input type="text" class="form-control" placeholder="請輸入內容" />
+        <input
+          type="text"
+          class="form-control"
+          placeholder="請輸入內容"
+          v-model="Record.envDescription"
+        />
       </div>
     </div>
     <div class="card mb-3">
@@ -16,7 +21,7 @@
         <div class="row">
           <div
             class="form-group col-lg-4"
-            v-for="(item, index) in Record.VisualInspection"
+            v-for="(item, index) in VisualInspection"
             :key="item.id"
           >
             <label for>{{ item.title }}</label>
@@ -24,7 +29,7 @@
               name
               id
               class="form-control"
-              v-model="Record.VisualInspection[index].Selected"
+              v-model="VisualInspection[index].Selected"
             >
               <option v-for="i in item.options" :key="i.id" :value="i.value">
                 {{ i.value }}
@@ -93,7 +98,6 @@
         </div>
       </div>
     </div>
-
     <div class="row">
       <div class="form-group col-lg-12 col-md-12 col-sm-12">
         <div class="card">
@@ -102,19 +106,13 @@
           </div>
           <div class="card-body">
             <form>
-              <select
-                name
-                id
-                class="form-control"
-                v-model="Record.MaintainRecord.Clean_text"
-              >
+              <select name id class="form-control">
                 <option>內外箱清潔、內部積塵清潔、濾棉更換完成</option>
               </select>
             </form>
           </div>
         </div>
       </div>
-
       <div class="form-group col-lg-6 mb-3">
         <div class="card">
           <div class="card-header"><strong>四、設備周邊檢查</strong></div>
@@ -205,40 +203,21 @@ export default {
     return {
       Device1MCheck,
       Device50M,
+      VisualInspection,
       Record: {
-        MaintainRecord: {
-          //箱體開關及鎖頭檢查 OK
-          BoxSwitchLockCheck_text: "",
-          BoxSwitchLockCheck_note: "",
-          //感測器清潔 OK
-          Clean_text: "",
-          //固定扣件檢查-設備缺少或配置錯誤OK
-          Fixedfastener_LostError_text: "",
-          Fixedfastener_LostError_note: "",
-          //固定扣件檢查-扣件生鏽進行汰換OK
-          Fixedfastener_Change_text: "",
-          Fixedfastener_Change_note: "",
-          //感測器內部元件配置樣態-JS_PM(舊版)配置OK
-          InnerStatus_JSPM_text: "",
-          InnerStatus_JSPM_note: "",
-          //感測器內部元件配置樣態-AQNA_1000(新版)配置OK
-          InnerStatus_AQNA_text: "",
-          InnerStatus_AQNA_note: "",
-          //感測器內部元件配置樣態-元件固定狀態OK
-          InnerStatus_Fixed_text: "",
-          InnerStatus_Fixed_note: "",
-          //感測器內部元件配置樣態-內部線路整理 OK
-          InnerStatus_Line_text: "",
-          //感測器元件運作檢查OK
-          WorkCheck: false,
-          WorkCheck_text: "",
-        },
-        //感測器環境與外觀檢查
-        CheckInspection: [],
-        VisualInspection,
-        position: "",
-        height: "",
+        envDescription: "", //周遭環境描述
+        boxCheck: "", //箱體開關及鎖頭檢查
+        outStatus: "", //設備外部狀況
+        powerStatus: "", //電源接續現況
+        position: "", //相對位置
+        height: "", //設備高度
         PartsCheck: "", //radio
+        clean: "", //感測器清潔
+        Surrounding1M: "", //設備周邊檢查
+        Surrounding50M: "", //設備周邊50公尺排放源
+        ValueStable: "", //數值是否穩定
+        FixRecord: "", //維運檢修紀錄
+        migrate: "", //遷移評估
       },
     };
   },

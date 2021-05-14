@@ -31,11 +31,19 @@ export default {
   },
   methods: {
     sumbit() {
-      axios.post(
-        RecordChanging,
-        { STID: this.stid, ChangeSTID: this.nextStid },
-        { headers: { JSESSIONID: vue.$cookies.get("JSESSIONID") } }
-      );
+      if (this.nextStid !== "") {
+        axios
+          .post(
+            RecordChanging,
+            { STID: this.stid, ChangeSTID: this.nextStid },
+            { headers: { JSESSIONID: vue.$cookies.get("JSESSIONID") } }
+          )
+          .then((res) => {
+            alert("送出成功，請檢查!");
+          });
+      } else {
+        alert("輸入框不得為空")
+      }
     },
   },
 };

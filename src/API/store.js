@@ -21,6 +21,10 @@ export const Device1MCheck = [{
 {
     id: 6,
     value: "新設招牌或布幔"
+},
+{
+    id: 7,
+    value: "其他"
 }
 ]
 export const Device50M = [
@@ -39,6 +43,10 @@ export const Device50M = [
     {
         id: 4,
         value: "車道出入口"
+    },
+    {
+        id: 5,
+        value: "其他"
     }
 ]
 export const VisualInspection = [

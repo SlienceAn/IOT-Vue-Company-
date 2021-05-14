@@ -1279,8 +1279,8 @@ export default {
           str = patt.test(this.STID);
           break;
         case "200209":
-          patt = /^GF|^O1|^SH|^SY|^YT|^PT/;
-          warn = "GF、O1、SH、SY、PT、YT";
+          patt = /^GF|^O1|^SH|^SY|^HS|^YT|^PT/;
+          warn = "GF、O1、SH、SY、PT、YT、HS";
           str = patt.test(this.STID);
           break;
         case "107038":
