@@ -4,7 +4,7 @@
     <form class="form-row">
       <div
         class="form-group col-lg-4"
-        v-for="(item, key, index) in basicOtherData"
+        v-for="(item, key, index) in basicOtherData['text']"
         :key="index"
       >
         <label for="exampleInputEmail1">{{ basicTitle[index] }}</label>
@@ -12,7 +12,7 @@
           type="text"
           class="form-control"
           aria-describedby="emailHelp"
-          v-model="basicOtherData[key]"
+          v-model="basicOtherData['text'][key]"
           :disabled="key !== 'InspectionID' ? true : false"
         />
       </div>
@@ -22,7 +22,7 @@
           name
           id="weather"
           class="form-control"
-          v-model="basicContent[7]"
+          v-model="basicOtherData['Weather']"
         >
           <option value="1">晴</option>
           <option value="2">陰</option>
@@ -31,7 +31,12 @@
       </div>
       <div class="form-group col-lg-4">
         <label>設備型號</label>
-        <select class="form-control"></select>
+        <select class="form-control" v-model="basicOtherData['Type']">
+          <option value="JsenePM(捷思)">JsenePM(捷思)</option>
+          <option value="AQNA-1000(捷思)">AQNA-1000(捷思)</option>
+          <option value="SAQ-210(廣域)">SAQ-210(廣域)</option>
+          <option value="SAQ-200-002(廣域)">SAQ-200-002(廣域)</option>
+        </select>
       </div>
     </form>
   </div>
@@ -57,23 +62,9 @@ export default {
         endtime: "",
         setplace: "",
       },
-      basicContent: [],
-
-      newbasic: {
-        information: [
-          { title: "維護人員", disabled: true }, //ID
-          { title: "巡檢儀器編號", disabled: false }, //InspectionID
-          { title: "受檢感測器編號", disabled: true }, //IIT
-          { title: "巡檢日期", disabled: true }, //StartDate
-          { title: "開始時間", disabled: true }, //StartTime
-          { title: "溫度", disabled: true }, //Temp
-          { title: "相對溼度", disabled: true }, // Hum
-        ],
-        weather: {
-          title: "天氣狀況",
-          disabled: false,
-        },
-      },
+      basicContent: {},
+      basicWeather: "",
+      basicType: "",
       basicTitle: [
         "維護人員",
         "巡檢儀器編號",
@@ -84,30 +75,33 @@ export default {
         "相對溼度",
       ],
       basicOtherData: {
-        Name: "",
-        InspectionID: "",
-        IIT: "",
-        StartDate: "",
-        StartTime: "",
-        Temp: "",
-        Hum: "",
+        text: {
+          Name: "",
+          InspectionID: "",
+          IIT: "",
+          StartDate: "",
+          StartTime: "",
+          Temp: "",
+          Hum: "",
+        },
+        Weather: "",
+        Type: "",
       },
     };
   },
   mounted() {
-    console.log(this.requestData); //空
-    this.basicContent[0] = this.requestData;
+    this.getForm();
   },
   watch: {
     requestData: {
       handler(val) {
         if (Object.keys(val).length !== 0) {
-          this.basicOtherData.Name = val.Name;
-          this.basicOtherData.IIT = val.IIT;
-          this.basicOtherData.StartTime = val.StartTime;
-          this.basicOtherData.StartDate = val.StartDate;
-          this.basicOtherData.Temp = val.Temp;
-          this.basicOtherData.Hum = val.Hum;
+          this.basicOtherData["text"].Name = val.Name;
+          this.basicOtherData["text"].IIT = val.IIT;
+          this.basicOtherData["text"].StartTime = val.StartTime;
+          this.basicOtherData["text"].StartDate = val.StartDate;
+          this.basicOtherData["text"].Temp = val.Temp;
+          this.basicOtherData["text"].Hum = val.Hum;
         }
       },
       immediate: true,
@@ -116,7 +110,7 @@ export default {
   },
   methods: {
     getForm() {
-      this.$emit("getBasic", this.basicContent);
+      this.$emit("getBasic", this.basicOtherData);
     },
   },
 };

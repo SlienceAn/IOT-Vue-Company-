@@ -9,7 +9,7 @@
           type="text"
           class="form-control"
           placeholder="請輸入內容"
-          v-model="Record.envDescription"
+          v-model="Record['Environmental']"
         />
       </div>
     </div>
@@ -21,16 +21,11 @@
         <div class="row">
           <div
             class="form-group col-lg-4"
-            v-for="(item, index) in VisualInspection"
+            v-for="item in VisualInspection"
             :key="item.id"
           >
             <label for>{{ item.title }}</label>
-            <select
-              name
-              id
-              class="form-control"
-              v-model="VisualInspection[index].Selected"
-            >
+            <select name id class="form-control" v-model="Record[item.key]">
               <option v-for="i in item.options" :key="i.id" :value="i.value">
                 {{ i.value }}
               </option>
@@ -43,14 +38,13 @@
               placeholder="請輸入內容"
             />
           </div>
-
           <div class="form-group col-lg-4">
             <label for="exampleInputEmail1">檢測儀器與受檢設備相對位置</label>
             <input
               type="text"
               class="form-control"
               aria-describedby="emailHelp"
-              v-model="Record.position"
+              v-model="Record['SetLocal']"
               disabled
             />
           </div>
@@ -60,7 +54,7 @@
               type="text"
               class="form-control"
               aria-describedby="emailHelp"
-              v-model="Record.height"
+              v-model="Record['SetHeight']"
               disabled
             />
           </div>
@@ -75,7 +69,7 @@
                 name="radioOption"
                 class="custom-control-input"
                 value="扣件固定良好無鬆動"
-                v-model="Record.PartsCheck"
+                v-model="Record['FixedCheck']"
               />
               <label class="custom-control-label" for="customRadioInline1"
                 >扣件固定良好無鬆動</label
@@ -88,7 +82,7 @@
                 name="radioOption"
                 class="custom-control-input"
                 value="扣件鬆動已重新加強鎖緊"
-                v-model="Record.PartsCheck"
+                v-model="Record['FixedCheck']"
               />
               <label class="custom-control-label" for="customRadioInline2"
                 >扣件鬆動已重新加強鎖緊</label
@@ -106,7 +100,7 @@
           </div>
           <div class="card-body">
             <form>
-              <select name id class="form-control">
+              <select name id class="form-control" v-model="Record['Clean']">
                 <option>內外箱清潔、內部積塵清潔、濾棉更換完成</option>
               </select>
             </form>
@@ -117,7 +111,7 @@
         <div class="card">
           <div class="card-header"><strong>四、設備周邊檢查</strong></div>
           <div class="card-body">
-            <select class="form-control">
+            <select class="form-control" v-model="Record['Surrounding1M']">
               <option v-for="item in Device1MCheck" :key="item.id">
                 {{ item.value }}
               </option>
@@ -131,7 +125,7 @@
             <strong>五、設備周邊50公尺新增排放源</strong>
           </div>
           <div class="card-body">
-            <select class="form-control">
+            <select class="form-control" v-model="Record['Surrounding50M']">
               <option v-for="item in Device50M" :key="item.id">
                 {{ item.value }}
               </option>
@@ -146,7 +140,7 @@
           </div>
           <div class="card-body">
             <form>
-              <select class="form-control">
+              <select class="form-control" v-model="Record['ValueStable']">
                 <option>是</option>
                 <option>否</option>
               </select>
@@ -161,7 +155,7 @@
           </div>
           <div class="card-body">
             <form>
-              <select class="form-control">
+              <select class="form-control" v-model="Record['FixRecord']">
                 <option>無</option>
                 <option>更換備機</option>
                 <option>更換料件</option>
@@ -177,7 +171,7 @@
           </div>
           <div class="card-body">
             <form>
-              <select class="form-control">
+              <select class="form-control" v-model="Record['Migrate']">
                 <option>無須遷移</option>
                 <option>建議評估遷移</option>
               </select>
@@ -205,19 +199,19 @@ export default {
       Device50M,
       VisualInspection,
       Record: {
-        envDescription: "", //周遭環境描述
-        boxCheck: "", //箱體開關及鎖頭檢查
-        outStatus: "", //設備外部狀況
-        powerStatus: "", //電源接續現況
-        position: "", //相對位置
-        height: "", //設備高度
-        PartsCheck: "", //radio
-        clean: "", //感測器清潔
+        Environmental: "", //周遭環境描述
+        LockCheck: "", //箱體開關及鎖頭檢查
+        Outside: "", //設備外部狀況
+        Electricity: "", //電源接續現況
+        SetLocal: "", //相對位置
+        SetHeight: "", //設備高度
+        FixedCheck: "", //radio
+        Clean: "", //感測器清潔
         Surrounding1M: "", //設備周邊檢查
         Surrounding50M: "", //設備周邊50公尺排放源
         ValueStable: "", //數值是否穩定
         FixRecord: "", //維運檢修紀錄
-        migrate: "", //遷移評估
+        Migrate: "", //遷移評估
       },
     };
   },

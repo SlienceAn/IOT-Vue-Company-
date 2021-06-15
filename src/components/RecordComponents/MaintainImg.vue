@@ -198,14 +198,7 @@ export default {
         west: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
         south: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
         north: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
-        leftCheckBefore: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
-        leftChecking: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
-        leftChecked: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
-        rightCheckBefore:
-          "https://fakeimg.pl/250x100/?text=No img&font=lobster",
-        rightChecking: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
-        rightChecked: "https://fakeimg.pl/250x100/?text=No img&font=lobster",
-      },
+    },
       stid: "",
       LoadingVisible: false,
     };
@@ -231,24 +224,6 @@ export default {
           break;
         case "north":
           this.imgData.north = imgfile;
-          break;
-        case "leftCheckBefore":
-          this.imgData.leftCheckBefore = imgfile;
-          break;
-        case "leftChecking":
-          this.imgData.leftChecking = imgfile;
-          break;
-        case "leftChecked":
-          this.imgData.leftChecked = imgfile;
-          break;
-        case "rightCheckBefore":
-          this.imgData.rightCheckBefore = imgfile;
-          break;
-        case "rightChecking":
-          this.imgData.rightChecking = imgfile;
-          break;
-        case "rightChecked":
-          this.imgData.rightChecked = imgfile;
           break;
       }
     },

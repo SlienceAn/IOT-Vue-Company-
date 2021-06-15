@@ -55,6 +55,7 @@ export const VisualInspection = [
         Selected: "",
         Other: "",
         title: "箱體開關及鎖頭檢查",
+        key: 'LockCheck',
         options: [
             { id: 1, value: "可正常開闔、鎖頭正常" },
             { id: 2, value: "開闔有異狀/鎖頭損壞進行更換" },
@@ -66,6 +67,7 @@ export const VisualInspection = [
         Selected: "",
         Other: "",
         title: "設備本體外部狀況",
+        key: 'Outside',
         options: [
             { id: 1, value: "箱體外觀無破損(無生鏽)" },
             { id: 2, value: "箱體外觀破損(嚴重生鏽)進行更換" },
@@ -77,6 +79,7 @@ export const VisualInspection = [
         Selected: "",
         Other: "",
         title: "設備電源接續現況",
+        key: 'Electricity',
         options: [
             { id: 1, value: "燈桿線路正常供應" },
             { id: 2, value: "燈桿漏電斷路器跳電" },
