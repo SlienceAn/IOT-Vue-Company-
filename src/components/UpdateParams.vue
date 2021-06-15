@@ -777,6 +777,102 @@
               </div>
             </div>
           </div>
+          <!---------------------->
+          <div class="col-4" v-if="isHaveChannel05">
+            <div class="form-row">
+              <label v-if="itemlist != ''" class="labelviewChannelItem"
+                >{{ itemlist[7].Parameter }} | {{ itemlist[7].Unit }}
+              </label>
+              <label v-else class="labelviewChannelItem">測項名稱(Ch07)</label>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-2">
+                <label v-if="valuelist != ''" class="labelviewIndexValue">{{
+                  itemlist[6].Parameter == "WS"
+                    ? valuelist.Value8
+                    : valuelist.Value8
+                }}</label>
+                <label v-else class="labelviewIndexValue">NaN</label>
+              </div>
+              <div class="form-group col-md-2">
+                <label class="labelview">Value</label>
+              </div>
+              <div class="form-group col-md-3">
+                <label for="inputCh06CountZ">Zero</label>
+                <input
+                  class="form-control"
+                  id="Ch05ValueZ"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  type="text"
+                  v-model="Upvalue.valueCh07Zero"
+                  @focusout="WriteCheckbox(8, $event)"
+                />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="inputCh05CountS">Span</label>
+                <input
+                  class="form-control"
+                  id="Ch05ValueS"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  type="text"
+                  v-model="Upvalue.valueCh07Span"
+                  @focusout="WriteCheckbox(8, $event)"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-2">
+                <label v-if="valuelist != ''" class="labelviewIndexValue">{{
+                  itemlist[6].Parameter == "WS"
+                    ? valuelist.Value16
+                    : valuelist.Value16
+                }}</label>
+                <label v-else class="labelviewIndexValue">NaN</label>
+              </div>
+              <div class="form-group col-md-2">
+                <label class="labelview">Count</label>
+              </div>
+              <div class="form-group col-md-3">
+                <label for="inputCh06CountZ">Zero</label>
+                <input
+                  class="form-control"
+                  id="Ch06CountZ"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  type="text"
+                  v-model="Upcount.countCh07Zero"
+                  @focusout="WriteCheckbox(8, $event)"
+                />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="inputCh05CountS">Span</label>
+                <input
+                  class="form-control"
+                  id="Ch07Count7"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  type="text"
+                  v-model="Upcount.countCh07Span"
+                  @focusout="WriteCheckbox(8, $event)"
+                />
+              </div>
+              <div class="form-group col-md-5" style="margin-left: 10px">
+                <label>寫入記憶體</label>
+                <div class="toggleWrapper">
+                  <input
+                    class="mobileToggle"
+                    id="Ch07CountWritten"
+                    type="checkbox"
+                    v-model="Ch07Written"
+                  />
+                  <label for="Ch07CountWritten"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
         </div>
       </div>
       <!-------------------------------->
@@ -926,6 +1022,8 @@ export default {
         valueCh05Span: "",
         valueCh06Zero: "",
         valueCh06Span: "",
+        valueCh07Zero: "",
+        valueCh07Span: "",
       },
       Upcount: {
         countCh00Zero: "",
@@ -942,6 +1040,8 @@ export default {
         countCh05Span: "",
         countCh06Zero: "",
         countCh06Span: "",
+        countCh07Zero: "",
+        countCh07Span: "",
       },
 
       Ch00Written: false,
@@ -951,6 +1051,7 @@ export default {
       Ch04Written: false,
       Ch05Written: false,
       Ch06Written: false,
+      Ch07Written: false,
       wifiAccount: "",
       wifiPassword: "",
       ChangeSTID: "",
@@ -1145,6 +1246,8 @@ export default {
             Ch05Span: this.Upvalue.valueCh05Span,
             Ch06Zero: this.Upvalue.valueCh06Zero,
             Ch06Span: this.Upvalue.valueCh06Span,
+            Ch07Zero: this.Upvalue.valueCh07Zero,
+            Ch07Span: this.Upvalue.valueCh07Span,
           },
           Count: {
             Ch00Zero: this.Upcount.countCh00Zero,
@@ -1161,6 +1264,8 @@ export default {
             Ch05Span: this.Upcount.countCh05Span,
             Ch06Zero: this.Upcount.countCh06Zero,
             Ch06Span: this.Upcount.countCh06Span,
+            Ch07Zero: this.Upcount.countCh07Zero,
+            Ch07Span: this.Upcount.countCh07Span,
           },
           Wirtten: {
             Ch00Written: this.Ch00Written,
@@ -1170,6 +1275,7 @@ export default {
             Ch04Written: this.Ch04Written,
             Ch05Written: this.Ch05Written,
             Ch06Written: this.Ch06Written,
+            Ch07Written: this.Ch07Written,
           },
         },
       };
@@ -1193,8 +1299,13 @@ export default {
             } else {
               this.Upcount = this.$options.data().Upcount;
               this.STID = this.$options.data().STID;
-              this.showtime = this.nexttimeupdate = this.wifiAccount = this.wifiPassword = this.Interval = this.ChangeSTID =
-                "";
+              this.showtime =
+                this.nexttimeupdate =
+                this.wifiAccount =
+                this.wifiPassword =
+                this.Interval =
+                this.ChangeSTID =
+                  "";
             }
             if (
               this.logins.ModifyPermissions == 5 ||
@@ -1250,6 +1361,8 @@ export default {
           case 7:
             this.Ch06Written = true;
             break;
+          case 8:
+            this.Ch07Written = true;
         }
       }
     },

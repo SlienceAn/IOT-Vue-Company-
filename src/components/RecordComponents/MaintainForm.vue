@@ -291,7 +291,7 @@ export default {
       this.$parent.Check()
       this.LoadingVisible = true;
       axios
-        .post(RecordPhoto + "?stid=" + this.stid, fd, config)
+        .post("http://localhost:3000/api_v2/record/photo?stid=" + this.stid, fd, config)
         .then(res => {
           if (res.data.status != 200){
             this.testNotify("error", res.data.message);

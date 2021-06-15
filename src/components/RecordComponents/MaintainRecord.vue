@@ -33,8 +33,8 @@
             <input
               type="text"
               class="form-control"
-              v-show="item.Selected === '其他'"
-              v-model="item.Other"
+              v-show="Record[item.key] === '其他'"
+              v-model="Record[item.key]"
               placeholder="請輸入內容"
             />
           </div>
@@ -45,7 +45,6 @@
               class="form-control"
               aria-describedby="emailHelp"
               v-model="Record['SetLocal']"
-              disabled
             />
           </div>
           <div class="form-group col-lg-4">
@@ -55,7 +54,6 @@
               class="form-control"
               aria-describedby="emailHelp"
               v-model="Record['SetHeight']"
-              disabled
             />
           </div>
           <div class="form-group col-lg-4">
@@ -116,6 +114,11 @@
                 {{ item.value }}
               </option>
             </select>
+            <input
+              v-show="false"
+              class="form-control"
+              v-model="Record['Surrounding1M']"
+            />
           </div>
         </div>
       </div>
@@ -130,6 +133,11 @@
                 {{ item.value }}
               </option>
             </select>
+            <input
+              v-show="false"
+              class="form-control"
+              v-model="Record['Surrounding50M']"
+            />
           </div>
         </div>
       </div>

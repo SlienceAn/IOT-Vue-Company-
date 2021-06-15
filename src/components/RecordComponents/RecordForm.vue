@@ -17,23 +17,23 @@
         :requestData="requestData"
         class="mb-3"
       />
-      <MaintainImg v-show="page === 3" @getImgs="ImgsData" />
+      <!-- <MaintainImg v-show="page === 3" @getImgs="ImgsData" /> -->
       <button class="btn btn-dark" v-show="page > 1" @click="page -= 1">
         上一步
       </button>
-      <button class="btn btn-dark" v-show="page < 3" @click="page += 1">
+      <button class="btn btn-dark" v-show="page < 2" @click="page += 1">
         下一步
       </button>
-      <button class="btn btn-dark" v-show="page === 3" @click="postRecord">
+      <button class="btn btn-dark" v-show="page === 2" @click="postRecord">
         傳送
       </button>
-      <!-- <download-excel
+      <download-excel
         class="btn btn-dark"
-        v-show="page === 3"
+        v-show="page === 2"
         :data="[maindata]"
       >
         產生Excel(測試)
-      </download-excel> -->
+      </download-excel>
     </div>
   </div>
 </template>
@@ -80,11 +80,10 @@ export default {
       let Formdata = {
         BookID: this.requestData.BookID,
         ...this.basicdata,
-        ...this.imgsdata,
         ...this.maindata,
       };
       axios
-        .post("http://localhost:3000/api_v2/record/Inspection", Formdata, {
+        .post(RecordInspection , Formdata, {
           headers: { JSESSIONID: vue.$cookies.get("JSESSIONID") },
         })
         .then((res) => {

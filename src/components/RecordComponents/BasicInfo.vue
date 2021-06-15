@@ -32,16 +32,22 @@
       <div class="form-group col-lg-4">
         <label>設備型號</label>
         <select class="form-control" v-model="basicOtherData['Type']">
-          <option value="JsenePM(捷思)">JsenePM(捷思)</option>
-          <option value="AQNA-1000(捷思)">AQNA-1000(捷思)</option>
-          <option value="SAQ-210(廣域)">SAQ-210(廣域)</option>
-          <option value="SAQ-200-002(廣域)">SAQ-200-002(廣域)</option>
+          <option
+            v-for="item in TypeData"
+            value="item.ModelType"
+            :key="item.CompanyID"
+          >
+            {{ item.ModelType }}({{ item.CompanyNameShort }})
+          </option>
         </select>
       </div>
     </form>
   </div>
 </template>
 <script>
+import axios from "axios";
+import vue from "vue";
+import { CompanyProduct } from "@/API/apis.js";
 export default {
   props: {
     requestData: {
@@ -87,10 +93,22 @@ export default {
         Weather: "",
         Type: "",
       },
+      TypeData: [],
     };
   },
   mounted() {
     this.getForm();
+    axios
+      .get(CompanyProduct, {
+        params: {
+          stid: "8001001",
+        },
+        headers: { JSESSIONID: vue.$cookies.get("JSESSIONID") },
+      })
+      .then((res) => {
+        this.TypeData = res.data;
+        console.log(this.TypeData);
+      });
   },
   watch: {
     requestData: {
