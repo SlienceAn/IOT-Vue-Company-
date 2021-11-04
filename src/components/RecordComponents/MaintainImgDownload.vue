@@ -67,9 +67,9 @@ export default {
         .all([GetIIT, GetFile])
         .then(
           axios.spread((...res) => {
-            var IIT = res[0].data["IIT"];
-            var FileURL = window.URL.createObjectURL(new Blob([res[1].data]));
-            var FileLink = document.createElement("a");
+            const IIT = res[0].data["IIT"];
+            const FileURL = window.URL.createObjectURL(new Blob([res[1].data]));
+            let FileLink = document.createElement("a");
             FileLink.href = FileURL;
             FileLink.setAttribute("download", IIT + "(" + this.stid + ").zip");
             document.body.appendChild(FileLink);

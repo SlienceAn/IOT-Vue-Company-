@@ -34,11 +34,11 @@
               type="text"
               class="form-control"
               v-show="Record[item.key] === '其他'"
-              v-model="Record[item.key]"
+              v-model="RecordOther[item.key]"
               placeholder="請輸入內容"
             />
           </div>
-          <div class="form-group col-lg-4">
+          <!-- <div class="form-group col-lg-4">
             <label for="exampleInputEmail1">檢測儀器與受檢設備相對位置</label>
             <input
               type="text"
@@ -46,8 +46,8 @@
               aria-describedby="emailHelp"
               v-model="Record['SetLocal']"
             />
-          </div>
-          <div class="form-group col-lg-4">
+          </div> -->
+          <!-- <div class="form-group col-lg-4">
             <label for="exampleInputEmail1">設備布設高度</label>
             <input
               type="text"
@@ -55,7 +55,7 @@
               aria-describedby="emailHelp"
               v-model="Record['SetHeight']"
             />
-          </div>
+          </div> -->
           <div class="form-group col-lg-4">
             <div>
               <label for="exampleInputEmail1">設備固定檢查</label>
@@ -115,9 +115,10 @@
               </option>
             </select>
             <input
-              v-show="false"
+              v-show="Record['Surrounding1M'] === '其他'"
               class="form-control"
-              v-model="Record['Surrounding1M']"
+              v-model="RecordOther['Surrounding1M']"
+              placeholder="請輸入內容"
             />
           </div>
         </div>
@@ -134,9 +135,10 @@
               </option>
             </select>
             <input
-              v-show="false"
+              v-show="Record['Surrounding50M'] === '其他'"
               class="form-control"
-              v-model="Record['Surrounding50M']"
+              v-model="RecordOther['Surrounding50M']"
+              placeholder="請輸入內容"
             />
           </div>
         </div>
@@ -211,8 +213,6 @@ export default {
         LockCheck: "", //箱體開關及鎖頭檢查
         Outside: "", //設備外部狀況
         Electricity: "", //電源接續現況
-        SetLocal: "", //相對位置
-        SetHeight: "", //設備高度
         FixedCheck: "", //radio
         Clean: "", //感測器清潔
         Surrounding1M: "", //設備周邊檢查
@@ -220,6 +220,13 @@ export default {
         ValueStable: "", //數值是否穩定
         FixRecord: "", //維運檢修紀錄
         Migrate: "", //遷移評估
+      },
+      RecordOther: {
+        LockCheck: "",
+        Outside: "",
+        Electricity: "",
+        Surrounding1M: "",
+        Surrounding50M: "",
       },
     };
   },
@@ -229,6 +236,7 @@ export default {
   methods: {
     getMaintainRecord() {
       this.$emit("getRecord", this.Record);
+      this.$emit("getRecordOther", this.RecordOther);
     },
   },
 };

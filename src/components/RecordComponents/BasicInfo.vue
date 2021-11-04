@@ -33,9 +33,9 @@
         <label>設備型號</label>
         <select class="form-control" v-model="basicOtherData['Type']">
           <option
-            v-for="item in TypeData"
+            v-for="(item, idx) in TypeData"
             value="item.ModelType"
-            :key="item.CompanyID"
+            :key="item.CompanyID + idx"
           >
             {{ item.ModelType }}({{ item.CompanyNameShort }})
           </option>
@@ -107,7 +107,6 @@ export default {
       })
       .then((res) => {
         this.TypeData = res.data;
-        console.log(this.TypeData);
       });
   },
   watch: {

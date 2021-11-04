@@ -872,7 +872,6 @@
               </div>
             </div>
           </div>
-          
         </div>
       </div>
       <!-------------------------------->
@@ -1043,7 +1042,6 @@ export default {
         countCh07Zero: "",
         countCh07Span: "",
       },
-
       Ch00Written: false,
       Ch01Written: false,
       Ch02Written: false,
@@ -1119,7 +1117,7 @@ export default {
       this.LoadingVisible = true;
       this.$parent.Check();
       this.isHaveChannel05 = true;
-      let getValue = Values + this.STID;
+      let getValue = Values + this.STID + "/" + this.ProjectID;
       let getItem = Item + this.STID;
       let config = { headers: { JSESSIONID: vue.$cookies.get("JSESSIONID") } };
       const ResValue = axios.get(getValue, config);
@@ -1138,6 +1136,7 @@ export default {
           })
         )
         .catch((err) => {
+          console.log("err");
           this.LoadingVisible = false;
           this.valuelist = [];
           this.itemlist = [];
@@ -1392,8 +1391,8 @@ export default {
           str = patt.test(this.STID);
           break;
         case "200209":
-          patt = /^GF|^O1|^SH|^SY|^HS|^YT|^PT/;
-          warn = "GF、O1、SH、SY、PT、YT、HS";
+          patt = /^GF|^O1|^SH|^SY|^HS|^YT|^PT|^3/;
+          warn = "GF、O1、SH、SY、PT、YT、HS、3";
           str = patt.test(this.STID);
           break;
         case "107038":

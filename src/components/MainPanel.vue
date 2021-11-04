@@ -8,32 +8,36 @@
         data-toggle="dropdown"
         aria-haspopup="true"
         aria-expanded="false"
-      >專案ID ( {{ projectcode }} )</button>
+      >
+        專案ID ( {{ projectcode }} )
+      </button>
       <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
         <div
           class="dropdown-item"
           v-for="(col, index) in Pjid"
           @click="getPid(col)"
-        >{{ col }} {{ Pjtext[index] }}</div>
+        >
+          {{ col }} {{ Pjtext[index] }}
+        </div>
       </div>
     </div>
 
     <Loading v-show="LoadingVisible" />
-      <MinorPanel
-        v-show="!LoadingVisible"
-        ref="minor"
-        :offlineData="offlist"
-        :sensorCount="sensorCount"
-        :ForceUpload="forceupload"
-        :ForceDisconnect="forcedisconnect"
-        :ProjectCode="projectcode"
-        :ShowChild="isShow"
-      />
+    <MinorPanel
+      v-show="!LoadingVisible"
+      ref="minor"
+      :offlineData="offlist"
+      :sensorCount="sensorCount"
+      :ForceUpload="forceupload"
+      :ForceDisconnect="forcedisconnect"
+      :ProjectCode="projectcode"
+      :ShowChild="isShow"
+    />
     <Loading v-show="LoadingVisible" />
     <ForcePanel
       v-show="!LoadingVisible && isShow"
       ref="force"
-      style="margin-bottom:1rem;"
+      style="margin-bottom: 1rem"
       :ForceUpload="forceupload"
       :ForceDisconnect="forcedisconnect"
       :AllLost="lostlist"
@@ -43,7 +47,7 @@
     <BottomPanel
       v-show="!LoadingVisible"
       ref="bottom"
-      style="margin-bottom:1rem;"
+      style="margin-bottom: 1rem"
       :offlineData="offlist"
       :equalData="equallist"
       :negativeData="negativelist"
@@ -64,7 +68,7 @@ export default {
     MinorPanel,
     ForcePanel,
     BottomPanel,
-    Loading
+    Loading,
   },
   data() {
     return {
@@ -86,7 +90,7 @@ export default {
       sensorCount: "", //感測器上線數量資料
       LoadingVisible: true,
       timeout: "",
-      pervid: ""
+      pervid: "",
     };
   },
   watch: {
@@ -126,7 +130,7 @@ export default {
       : this.getPid(this.$parent.$refs.IndexSelectPjid);
   },
   methods: {
-    getPid(el, forcerefrsh) {  
+    getPid(el, forcerefrsh) {
       if (this.IndexPjid != "" && el == this.IndexPjid && !forcerefrsh) return;
       this.LoadingVisible = true;
       if (
@@ -153,10 +157,10 @@ export default {
           this.equallist = res[1].data;
           let allforce = res[2].data;
           this.forceupload = allforce.filter(
-            allforce => allforce.ForceUpload == true
+            (allforce) => allforce.ForceUpload == true
           );
           this.forcedisconnect = allforce.filter(
-            allforce => allforce.ForceDisconnect == true
+            (allforce) => allforce.ForceDisconnect == true
           );
           this.lostlist = res[3].data;
           this.negativelist = res[4].data;
@@ -173,19 +177,19 @@ export default {
           "",
           this.config
         )
-        .then(res => {
+        .then((res) => {
           //this.getForce(this.$parent.IndexPjid);
           this.getPid(this.IndexPjid, true);
         })
-        .catch(err => alert(err));
+        .catch((err) => alert(err));
     },
     RefreshPage(pjid) {
       this.IndexPjid = pjid;
     },
     IndexSelectPjid() {
       return this.IndexPjid;
-    }
-  }
+    },
+  },
 };
 </script>
 <style scoped>

@@ -1,19 +1,27 @@
 <template>
   <div id="app">
-    <div class="row" style="margin:0">
+    <div class="row" style="margin: 0">
       <div class="sidebar" id="sidebar">
         <div class="logo">
           <a href="#" class="simple-text logo-normal">Jsene 捷思微感資訊中心</a>
         </div>
         <div class="sidebar-wrapper">
           <ul class="list-group">
-            <li class="list-group-item" style="display:flex;padding: 15px 0px 0px 0px;">
+            <li
+              class="list-group-item"
+              style="display: flex; padding: 15px 0px 0px 0px"
+            >
               <i class="material-icons">account_circle</i>
-              <p style="margin-left:0.5rem;">{{ hellowMessage }}</p>
-              <p style="margin-left:1rem;">{{ UserNickName }}</p>
+              <p style="margin-left: 0.5rem">{{ hellowMessage }}</p>
+              <p style="margin-left: 1rem">{{ UserNickName }}</p>
               <router-link
                 to="/logout"
-                style="display:flex;padding: 0px 0px 0px 0px;right: 5%;position: absolute;"
+                style="
+                  display: flex;
+                  padding: 0px 0px 0px 0px;
+                  right: 5%;
+                  position: absolute;
+                "
                 @click.native="logout"
               >
                 <i class="material-icons">input</i>
@@ -21,55 +29,79 @@
               </router-link>
             </li>
             <li class="list-group-item" v-for="item in routeData">
-              <router-link :to="item.urls" style="display:flex" @click.native="CloseSide">
-                <i class="material-icons">{{item.i}}</i>
-                <p style="margin-left:1rem;">{{item.text}}</p>
+              <router-link
+                :to="item.urls"
+                style="display: flex"
+                @click.native="CloseSide"
+              >
+                <i class="material-icons">{{ item.i }}</i>
+                <p style="margin-left: 1rem">{{ item.text }}</p>
               </router-link>
             </li>
             <li class="list-group-item">
               <a
                 data-toggle="collapse"
                 href="#otherTool"
-                style="display:flex"
+                style="display: flex"
                 aria-controls="otherTool"
                 v-if="!isChanghua"
               >
                 <i class="material-icons">search</i>
-                <p style="margin-left:1rem;">其他功能</p>
+                <p style="margin-left: 1rem">其他功能</p>
                 <i class="material-icons">keyboard_arrow_down</i>
               </a>
             </li>
-            <li class="list-group-item collapse" id="otherTool" v-for="item in routeDataAnotherFeatures" >
-              <router-link :to="item.urls" style="display:flex">
-                <i class="material-icons" style="margin-left:1rem">{{item.i}}</i>
-                <p style="margin-left:.5rem;">{{item.text}}</p>
+            <li
+              class="list-group-item collapse"
+              id="otherTool"
+              v-for="item in routeDataAnotherFeatures"
+            >
+              <router-link :to="item.urls" style="display: flex">
+                <i class="material-icons" style="margin-left: 1rem">{{
+                  item.i
+                }}</i>
+                <p style="margin-left: 0.5rem">{{ item.text }}</p>
               </router-link>
             </li>
             <li class="list-group-item">
               <a
                 href="../par_Com/compare2.aspx"
-                style="display:flex"
+                style="display: flex"
                 target="_blank"
                 v-if="!isChanghua"
               >
                 <i class="material-icons">compare</i>
-                <p style="margin-left:1rem;">比對系統(另開新頁)</p>
+                <p style="margin-left: 1rem">比對系統(另開新頁)</p>
               </a>
             </li>
-            
-            <div class="footer-copyright text-center py-3" id="footer-updatetime">
-              <label class="label-updatetime">更新時間: {{ lastupdatetime }}</label>
+
+            <div
+              class="footer-copyright text-center py-3"
+              id="footer-updatetime"
+            >
+              <label class="label-updatetime"
+                >更新時間: {{ lastupdatetime }}</label
+              >
               <button
                 class="btn btn-info cf updatedetail-button"
                 data-toggle="modal"
                 data-target="#showUpdate"
                 ref="UpdateDetailButton"
-              >更新詳情</button>
+              >
+                更新詳情
+              </button>
             </div>
           </ul>
         </div>
       </div>
-      <button v-show="showTop" id="myBtn" title="Go to top" @click="scrollToTop(200)">Top</button>
+      <button
+        v-show="showTop"
+        id="myBtn"
+        title="Go to top"
+        @click="scrollToTop(200)"
+      >
+        Top
+      </button>
       <div
         class="modal fade bd-example-modal-lg"
         tabindex="-1"
@@ -81,7 +113,12 @@
           <div class="modal-content">
             <div class="modal-header">
               <h4 class="modal-title">公告事項</h4>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <button
+                type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close"
+              >
                 <i class="material-icons">close</i>
               </button>
             </div>
@@ -90,7 +127,7 @@
               <div class="container-fluid">
                 <div class="row" v-for="col in modalData">
                   <div class="col-sm-12">
-                    <label style="color:red">{{col.Date}}</label>
+                    <label style="color: red">{{ col.Date }}</label>
                     <div class="row" v-for="item in col.NewsContent">
                       <div class="col-12 col-sm-12">
                         <label v-html="item"></label>
@@ -111,14 +148,18 @@
                       v-model="DisableShowUpdate"
                       true-value="T"
                     />
-                    <label class="custom-control-label" for="disableshowupdate">我已閱讀，並直到下次更新前不再顯示</label>
+                    <label class="custom-control-label" for="disableshowupdate"
+                      >我已閱讀，並直到下次更新前不再顯示</label
+                    >
                     <button
                       aria-label="Close"
                       class="btn btn-dark"
                       data-dismiss="modal"
-                      style="margin-left: 20px;"
+                      style="margin-left: 20px"
                       type="button"
-                    >關閉</button>
+                    >
+                      關閉
+                    </button>
                   </div>
                 </div>
               </div>
@@ -127,14 +168,21 @@
         </div>
       </div>
       <div class="main-panel" id="mainPanel">
-        <nav class="navbar navbar-expand-lg navbar-absolute navbar-trangsparent">
+        <nav
+          class="navbar navbar-expand-lg navbar-absolute navbar-trangsparent"
+        >
           <div class="container-fluid">
-            <div class="navbar-wrapper" style="fontSize:24px;color:#333">
-              <div class="navbar-toggle" style="display:flex;">
-                <button class="navbar-toggler" type="button" id="activeSide" @click="SideToggle">
-                  <i class="material-icons">{{navIcon}}</i>
+            <div class="navbar-wrapper" style="fontsize: 24px; color: #333">
+              <div class="navbar-toggle" style="display: flex">
+                <button
+                  class="navbar-toggler"
+                  type="button"
+                  id="activeSide"
+                  @click="SideToggle"
+                >
+                  <i class="material-icons">{{ navIcon }}</i>
                 </button>
-                <label style="font-weight: 900;">{{ routerName }}</label>
+                <label style="font-weight: 900">{{ routerName }}</label>
               </div>
             </div>
           </div>
@@ -169,11 +217,12 @@ export default {
         { urls: "/MainPanel", i: "dashboard", text: "Dashboard" },
         { urls: "/UpdateParams", i: "update", text: "更新參數設定" },
         { urls: "/History", i: "info", text: "歷史事件查詢" },
-        { urls: "/IotHealth", i: "assignment", text: "健康度分析" }
+        { urls: "/IotHealth", i: "assignment", text: "健康度分析" },
       ],
       routeDataAnotherFeatures: [
         { urls: "/MaintainForm", i: "image", text: "上傳巡檢維護照片" },
         { urls: "/MaintainImgDownload", i: "image", text: "下載巡檢維護照片" },
+        { urls: "/ReportExcel", i: "image", text: "查詢巡檢表報表" },
       ],
       lastupdatetime: null,
       DisableShowUpdate: null,
@@ -183,7 +232,7 @@ export default {
       ],
       isChanghua: false,
       routerKeep: [],
-      routerKeeps: ""
+      routerKeeps: "",
     };
   },
   beforeCreate() {
@@ -199,7 +248,7 @@ export default {
     },
     routerPath() {
       return this.$route.path;
-    }
+    },
   },
   watch: {
     $route(to, from) {
@@ -232,11 +281,11 @@ export default {
         ) {
           this.$router.push({
             path: "UpdateParams",
-            query: { from: this.$route.path }
+            query: { from: this.$route.path },
           });
         }
       }
-    }
+    },
   },
 
   mounted() {
@@ -251,7 +300,7 @@ export default {
       ] == 7
     ) {
       this.routeData = [
-        { urls: "/UpdateParams", i: "update", text: "更新參數設定" }
+        { urls: "/UpdateParams", i: "update", text: "更新參數設定" },
       ];
       this.isChanghua = true;
       if (
@@ -269,19 +318,19 @@ export default {
       : (this.showTop = false);
     let config = {
       headers: {
-        JSESSIONID: vue.$cookies.get("JSESSIONID")
-      }
+        JSESSIONID: vue.$cookies.get("JSESSIONID"),
+      },
     };
     axios
       .get(Modal, config)
-      .then(res => {
+      .then((res) => {
         this.modalData = res.data;
         this.lastupdatetime = moment(this.modalData[0]["Date"]).format(
           "YYYY-MM-DD"
         );
         this.isNeedShowUpdate();
       })
-      .catch(err => console.log(err));
+      .catch((err) => console.log(err));
   },
   methods: {
     SideToggle() {
@@ -309,7 +358,7 @@ export default {
     },
     scrollToTop(scrollDuration) {
       var scrollStep = -window.scrollY / (scrollDuration / 15),
-        scrollInterval = setInterval(function() {
+        scrollInterval = setInterval(function () {
           if (window.scrollY != 0) {
             window.scrollBy(0, scrollStep);
           } else clearInterval(scrollInterval);
@@ -320,11 +369,11 @@ export default {
       if (vue.$cookies.get("JSESSIONID")) {
         axios
           .post(Logout)
-          .then(res => {
+          .then((res) => {
             this.$router.push("/login");
             localStorage.setItem("logout", "T");
           })
-          .catch(err => {
+          .catch((err) => {
             this.$router.push("/login");
             localStorage.setItem("logout", "T");
           });
@@ -361,27 +410,27 @@ export default {
         localStorage.getItem("AccountInfo")
       ) {
         var postform = {
-          JSESSIONID: vue.$cookies.get("JSESSIONID")
+          JSESSIONID: vue.$cookies.get("JSESSIONID"),
         };
         var config = {
           headers: {
             JSESSIONID: vue.$cookies.get("JSESSIONID"),
-            "Content-Type": "application/json"
-          }
+            "Content-Type": "application/json",
+          },
         };
         axios
           .post(Check, postform, config)
-          .then(res => {
+          .then((res) => {
             console.log("已登入");
-            return true
+            return true;
           })
-          .catch(err => {
+          .catch((err) => {
             console.log("登入逾時 重導向");
             this.$router.push({
               path: "login",
-              query: { from: this.$route.path }
+              query: { from: this.$route.path },
             });
-            return false
+            return false;
           });
       } else {
         this.$router.push({ path: "login", query: { plan: this.$route.path } });
@@ -402,8 +451,8 @@ export default {
       } else if (IndexDate.getHours() > 17) {
         this.hellowMessage = "晚安  ";
       }
-    }
-  }
+    },
+  },
 };
 </script>
 <style  scoped>

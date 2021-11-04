@@ -14,51 +14,54 @@
       <MaintainRecord
         v-show="page === 2"
         @getRecord="MainData"
+        @getRecordOther="MainDataOther"
         :requestData="requestData"
         class="mb-3"
       />
-      <!-- <MaintainImg v-show="page === 3" @getImgs="ImgsData" /> -->
+      <MaintainForm
+        v-show="page === 3"
+        :stid="stid_number"
+        :bookID="requestData.BookID"
+        ref="MaintainForm"
+      />
       <button class="btn btn-dark" v-show="page > 1" @click="page -= 1">
         上一步
       </button>
-      <button class="btn btn-dark" v-show="page < 2" @click="page += 1">
+      <button class="btn btn-dark" v-show="page < 3" @click="page += 1">
         下一步
       </button>
-      <button class="btn btn-dark" v-show="page === 2" @click="postRecord">
+      <button class="btn btn-dark" v-show="page === 3" @click="postRecord">
         傳送
       </button>
-      <download-excel
-        class="btn btn-dark"
-        v-show="page === 2"
-        :data="[maindata]"
-      >
-        產生Excel(測試)
-      </download-excel>
     </div>
   </div>
 </template>
 
 <script>
 import axios from "axios";
-import { RecordCheck, RecordInspection } from "@/API/apis.js";
+import { RecordCheck, RecordInspection, ExcelLink } from "@/API/apis.js";
 import BasicInfo from "@/components/RecordComponents/BasicInfo";
 import MaintainRecord from "@/components/RecordComponents/MaintainRecord";
 import MaintainImg from "@/components/RecordComponents/MaintainImg";
+import MaintainForm from "@/components/RecordComponents/MaintainForm";
 import vue from "vue";
 export default {
   components: {
     BasicInfo,
     MaintainRecord,
     MaintainImg,
+    MaintainForm,
   },
   data() {
     return {
       basicdata: "",
       imgsdata: "",
       maindata: "",
+      maindataOther: "",
       page: 1,
       stid_number: "",
       requestData: "",
+      excelData: "",
     };
   },
   computed: {
@@ -70,20 +73,39 @@ export default {
     BasicData(BasicValue) {
       this.basicdata = BasicValue;
     },
-    ImgsData(ImgsValue) {
-      this.imgsdata = ImgsValue;
-    },
     MainData(RecordValue) {
       this.maindata = RecordValue;
     },
+    MainDataOther(OtherValue) {
+      this.maindataOther = OtherValue;
+    },
     postRecord() {
+      Object.keys(this.maindataOther).map((el) => {
+        if (this.maindataOther[el] !== "") {
+          this.maindata[el] = this.maindataOther[el];
+        }
+      });
+      if (
+        Object.values(this.basicdata).some((el) => el === "") ||
+        Object.values(this.basicdata.text).some((el) => el === "")
+      ) {
+        alert("第一部分尚有欄位未填寫");
+        return;
+      }
+      console.log(this.maindata);
+      if (Object.values(this.maindata).some((el) => el === "")) {
+        alert("第二部分尚有欄位未填寫");
+        return;
+      }
       let Formdata = {
         BookID: this.requestData.BookID,
         ...this.basicdata,
         ...this.maindata,
       };
+      this.excelData = Formdata;
+      this.$refs.MaintainForm.postFrom();
       axios
-        .post(RecordInspection , Formdata, {
+        .post(RecordInspection, Formdata, {
           headers: { JSESSIONID: vue.$cookies.get("JSESSIONID") },
         })
         .then((res) => {
@@ -93,7 +115,6 @@ export default {
           console.log(err);
         });
     },
-    getExcel() {},
   },
   async created() {
     this.stid_number = this.$route.query.stid;
@@ -112,7 +133,7 @@ export default {
       .then((res) => {
         if (res.data[0].ActionType !== "Exist") {
           alert("此表單已建立過");
-          this.$router.push("iotData");
+          // this.$router.push("iotData");
         } else {
           this.requestData = res.data[0];
         }

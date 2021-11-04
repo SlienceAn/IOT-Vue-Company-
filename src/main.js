@@ -4,6 +4,7 @@ import Vue from 'vue'
 import App from './App'
 import router from './router'
 import axios from 'axios'
+import { store } from './API/store'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.min.js'
 import Notifications from 'vue-notification'
@@ -28,6 +29,7 @@ Vue.component('downloadExcel', JsonExcel);
 new Vue({
   el: '#app',
   router,
+  store,
   components: { App },
   template: '<router-view/>'
 })

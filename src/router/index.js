@@ -12,6 +12,7 @@ import HealthChart from '@/components/HealthChart'
 import MaintainForm from '@/components/RecordComponents/MaintainForm'
 import MaintainImgDownload from '@/components/RecordComponents/MaintainImgDownload'
 import ModifyStation from '@/components/ModifyStation'
+import ReportExcel from '@/components/RecordComponents/ReportExcel'
 Vue.use(Router)
 
 export default new Router({
@@ -52,6 +53,7 @@ export default new Router({
           path: '/RecordForm',
           name: 'RecordForm',
           component: RecordForm,
+          props: true
         },
         {
           path: '/History',
@@ -62,11 +64,11 @@ export default new Router({
           path: '/IotHealth',
           name: '健康度分析',
           component: IotHealth,
-         
+
         },
         {
           path: '/HealthChart',
-          name: '健康度分析圖表', 
+          name: '健康度分析圖表',
           component: HealthChart
         },
         {
@@ -80,10 +82,15 @@ export default new Router({
           component: MaintainImgDownload
         },
         {
-          path:'/ModifyStation/:stid',
-          name:'一換一設定頁',
-          component:ModifyStation,
-          props:true
+          path: '/ReportExcel',
+          name: '查詢巡檢表報表',
+          component: ReportExcel
+        },
+        {
+          path: '/ModifyStation/:stid',
+          name: '一換一設定頁',
+          component: ModifyStation,
+          props: true
         }
       ]
     },

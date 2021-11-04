@@ -1,14 +1,12 @@
-'use strict'
 const path = require('path')
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin')
 function resolve(dir) {
     return path.join(__dirname, '..', dir)
 }
 
 module.exports = {
-    context: path.resolve(__dirname, '../'),
-    entry: {
-        app: './src/main.js'
-    },
+    entry: './src/main.js',
     output: {
         filename: "src/[name].bundle.js",
         publicPath: "",
@@ -18,7 +16,7 @@ module.exports = {
         extensions: ['.js', '.vue', '.json'],
         alias: {
             'vue$': 'vue/dist/vue.esm.js',
-            '@': resolve('src'),
+            "@": path.resolve(__dirname, "src")
         }
     },
     module: {
@@ -32,6 +30,13 @@ module.exports = {
                 test: /\.js$/,
                 loader: 'babel-loader',
                 include: [resolve('src'), resolve('test'), resolve('node_modules/webpack-dev-server/client')]
+            },
+            {
+                test: /\.css?$/,
+                loader: ExtractTextWebpackPlugin.extract({
+                    use: ['css-loader', 'postcss-loader'],
+                    fallback: 'vue-style-loader'
+                })
             },
             {
                 test: /\.(png|jpe?g|gif|svg)(\?.*)?$/,
@@ -70,5 +75,18 @@ module.exports = {
         net: 'empty',
         tls: 'empty',
         child_process: 'empty'
+    },
+    plugins: [
+        new ExtractTextWebpackPlugin('styles.css'),
+        new HtmlWebpackPlugin({
+            title: 'IOT',
+            template: "index.html",
+            filename: "index.html",
+            viewport: "width=device-width,initial-scale=1.0",
+        })
+    ],
+    devServer: {
+        port: 8080
     }
+
 }
