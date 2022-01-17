@@ -90,14 +90,15 @@ export default {
           Temp: "",
           Hum: "",
         },
-        Weather: "",
-        Type: "",
+        Weather: "",//天氣
+        Type: "",//設備型號
       },
       TypeData: [],
     };
   },
   mounted() {
     this.getForm();
+    console.log("basic=", this.requestData);
     axios
       .get(CompanyProduct, {
         params: {

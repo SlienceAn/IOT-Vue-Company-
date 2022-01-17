@@ -131,11 +131,11 @@ export default {
         }
       )
       .then((res) => {
+        this.requestData = res.data[0];
         if (res.data[0].ActionType !== "Exist") {
-          alert("此表單已建立過");
+          // alert("此表單已建立過");
           // this.$router.push("iotData");
         } else {
-          this.requestData = res.data[0];
         }
       });
   },

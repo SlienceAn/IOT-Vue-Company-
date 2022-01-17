@@ -53,7 +53,6 @@ export default new Router({
           path: '/RecordForm',
           name: 'RecordForm',
           component: RecordForm,
-          props: true
         },
         {
           path: '/History',
