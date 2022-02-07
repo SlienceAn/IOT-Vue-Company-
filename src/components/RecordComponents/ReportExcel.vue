@@ -7,6 +7,20 @@
             <i class="material-icons">date_range</i>
           </span>
         </div>
+        <select class="form-control" v-model="place">
+          <option selected disabled>請選擇地區</option>
+          <option value="KS-800%">高雄500</option>
+          <option value="KS-O30%">高雄750</option>
+          <option value="110011">雲林</option>
+          <option value="108072">嘉義</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="basic-addon1">
+            <i class="material-icons">date_range</i>
+          </span>
+        </div>
         <date-picker
           v-model="startTime"
           :config="options"
@@ -78,6 +92,7 @@ export default {
   },
   data() {
     return {
+      place: "請選擇地區",
       options: {
         format: "YYYY-MM-DD",
         locale: moment.locale("zh-TW"),
@@ -110,14 +125,22 @@ export default {
   },
   methods: {
     submit() {
-      if (!this.startTime && !this.endTime) {
+      if (this.place === this.$options.data().place) {
+        alert("請選擇地區");
+        return;
+      } else if (!this.startTime && !this.endTime) {
         alert("請選擇起始日期");
         return;
       } else {
         axios
-          .get(`${ExcelLink}?start=${this.startTime}&end=${this.endTime}`)
+          .get(
+            `${ExcelLink}?start=${this.startTime}&end=${this.endTime}&place=${this.place}`
+          )
           .then((res) => {
             this.resData = res.data;
+            process.env.NODE_ENV === "development"
+              ? console.log("開發")
+              : console.log("產品");
           })
           .catch((err) => {
             console.log(err);
@@ -142,7 +165,11 @@ export default {
         )
         .then((res) => {
           let FileLink = document.createElement("a");
-          FileLink.href = `https://www.jsene.com/iotcentral/api/text.xlsx`;
+          // FileLink.href = `http://localhost:3000/text.xlsx`;
+          FileLink.href =
+            process.env.NODE_ENV === "development"
+              ? `http://localhost:3000/text.xlsx`
+              : `http://www.jsene.com/iotcentral/text.xlsx`;
           document.body.appendChild(FileLink);
           FileLink.click();
         })
