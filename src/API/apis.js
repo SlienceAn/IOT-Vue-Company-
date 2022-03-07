@@ -1,10 +1,9 @@
-// 測試用
+
 export let IP = ''
-process.env.NODE_ENV === "development" ? IP = 'http://localhost:3000' : IP = 'http://www.jsene.com/iotcentral'
-// export const IP = 'http://192.168.3.223'
-// // 佈署用
-// export const IP = 'http://www.jsene.com/iotcentral'
+process.env.NODE_ENV !== "development" ? IP = 'http://localhost:3000' : IP = 'http://www.jsene.com/iotcentral'
 // 測試用
+// IP = 'http://192.168.3.223/iotcentral' 
+
 export const Switchs = IP + "/api_v2/switch/";
 export const AllLost = IP + "/api_v2/alllost/";
 export const Values = IP + "/api_v2/sensor/value/"; //查詢測值

@@ -9,10 +9,10 @@
         </div>
         <select class="form-control" v-model="place">
           <option selected disabled>請選擇地區</option>
-          <option value="KS-800%">高雄500</option>
-          <option value="KS-O30%">高雄750</option>
+          <option value="107038">高雄500</option>
+          <option value="108023">高雄750</option>
           <option value="110011">雲林</option>
-          <option value="108072">嘉義</option>
+          <option value="108064">彰化</option>
         </select>
       </div>
       <div class="input-group">
@@ -75,7 +75,7 @@
         class="btn btn-info"
         @click="postExcel"
       >
-        匯出報表
+        {{ btnText }}
       </button>
     </div>
   </div>
@@ -121,6 +121,7 @@ export default {
       resData: [],
       startTime: "",
       endTime: "",
+      btnText: "匯出報表",
     };
   },
   methods: {
@@ -138,9 +139,6 @@ export default {
           )
           .then((res) => {
             this.resData = res.data;
-            process.env.NODE_ENV === "development"
-              ? console.log("開發")
-              : console.log("產品");
           })
           .catch((err) => {
             console.log(err);
@@ -158,20 +156,22 @@ export default {
             },
           },
           {
+            responseType: "blob",
             headers: {
               JSESSIONID: vue.$cookies.get("JSESSIONID"),
             },
           }
         )
         .then((res) => {
-          let FileLink = document.createElement("a");
-          // FileLink.href = `http://localhost:3000/text.xlsx`;
-          FileLink.href =
-            process.env.NODE_ENV === "development"
-              ? `http://localhost:3000/text.xlsx`
-              : `http://www.jsene.com/iotcentral/text.xlsx`;
-          document.body.appendChild(FileLink);
-          FileLink.click();
+          let blob = new Blob([res.data], {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
+          }); // 為blob設定檔案型別，這裡以.xlsx為例
+          let url = window.URL.createObjectURL(blob);
+          let fileDownload = document.createElement("a");
+          fileDownload.href = url;
+          fileDownload.download = "巡檢報表.xlsx";
+          fileDownload.click();
+          window.URL.revokeObjectURL(url);
         })
         .catch((err) => {
           console.log(err);
