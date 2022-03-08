@@ -74,6 +74,7 @@
         v-show="resData.length !== 0"
         class="btn btn-info"
         @click="postExcel"
+        :disabled="downloadStatus"
       >
         {{ btnText }}
       </button>
@@ -122,6 +123,7 @@ export default {
       startTime: "",
       endTime: "",
       btnText: "匯出報表",
+      downloadStatus: false,
     };
   },
   methods: {
@@ -146,32 +148,36 @@ export default {
       }
     },
     postExcel() {
+      this.btnText = "正在匯出報表...";
+      this.downloadStatus = true;
+      const params = {
+        params: {
+          data: this.resData,
+          field: this.field,
+        },
+      };
+      const response = {
+        responseType: "blob",
+        headers: {
+          JSESSIONID: vue.$cookies.get("JSESSIONID"),
+        },
+      };
       axios
-        .post(
-          ExcelLink,
-          {
-            params: {
-              data: this.resData,
-              field: this.field,
-            },
-          },
-          {
-            responseType: "blob",
-            headers: {
-              JSESSIONID: vue.$cookies.get("JSESSIONID"),
-            },
-          }
-        )
+        .post(ExcelLink, params, response)
         .then((res) => {
-          let blob = new Blob([res.data], {
-            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
-          }); // 為blob設定檔案型別，這裡以.xlsx為例
-          let url = window.URL.createObjectURL(blob);
-          let fileDownload = document.createElement("a");
-          fileDownload.href = url;
-          fileDownload.download = "巡檢報表.xlsx";
-          fileDownload.click();
-          window.URL.revokeObjectURL(url);
+          if (res.status === 200) {
+            let blob = new Blob([res.data], {
+              type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
+            }); // 為blob設定檔案型別，這裡以.xlsx為例
+            let url = window.URL.createObjectURL(blob);
+            let fileDownload = document.createElement("a");
+            fileDownload.href = url;
+            fileDownload.download = "巡檢報表.xlsx";
+            fileDownload.click();
+            window.URL.revokeObjectURL(url);
+            this.downloadStatus = false;
+            this.btnText = "匯出報表";
+          }
         })
         .catch((err) => {
           console.log(err);

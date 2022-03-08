@@ -9,7 +9,8 @@
     "start": "npm run dev",
     "build": "node ./build/build.js",
     "open": "webpack -p",
-    "close": "webpack-dev-server"
+    "close": "webpack-dev-server",
+    "push":"git push https://github.com/SlienceAn/IOT-Vue-Company-.git"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^5.12.0",
