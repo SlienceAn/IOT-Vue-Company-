@@ -16,6 +16,7 @@
           class="dropdown-item"
           v-for="(col, index) in Pjid"
           @click="getPid(col)"
+          :key="col"
         >
           {{ col }} {{ Pjtext[index] }}
         </div>
@@ -92,15 +93,6 @@ export default {
       timeout: "",
       pervid: "",
     };
-  },
-  watch: {
-    // LoadingVisible(val) {
-    //   if (val) {
-    //     this.timeout = setTimeout(() => {
-    //       location.reload();
-    //     }, 5000);
-    //   }
-    // }
   },
   mounted() {
     if (
