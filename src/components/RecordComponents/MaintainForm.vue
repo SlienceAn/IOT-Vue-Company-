@@ -102,10 +102,10 @@ export default {
   data() {
     return {
       FormData: {},
-      east: "https://fakeimg.pl/250x100/?text=No img&font=lobster",//設備外觀
-      west: "https://fakeimg.pl/250x100/?text=No img&font=lobster",//設備內
-      south: "https://fakeimg.pl/250x100/?text=No img&font=lobster",//設備周邊遮蔽
-      north: "https://fakeimg.pl/250x100/?text=No img&font=lobster",//設備50尺
+      east: "https://fakeimg.pl/250x100/?text=No img&font=lobster", //設備外觀
+      west: "https://fakeimg.pl/250x100/?text=No img&font=lobster", //設備內
+      south: "https://fakeimg.pl/250x100/?text=No img&font=lobster", //設備周邊遮蔽
+      north: "https://fakeimg.pl/250x100/?text=No img&font=lobster", //設備50尺
       LoadingVisible: false,
     };
   },

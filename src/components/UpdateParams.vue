@@ -131,6 +131,7 @@
           >
             站台資訊設定
           </button>
+          <ModelType v-if="Premissions" section="button"/>
         </p>
       </div>
       <!-------摺疊區塊--------->
@@ -951,8 +952,10 @@
           </div>
         </div>
       </div>
+      <!------------------------------------------>
+      <model-type v-if="Premissions" section="panel"/>
     </form>
-    <!---------------------------------->
+    <!------------------------------------------>
     <div class="row" style="margin: 0px" v-show="!LoadingVisible">
       <button class="btn btn-primary" @click="postSetting">送出</button>
       <div class="col-md-2">
@@ -968,6 +971,7 @@
         </div>
       </div>
     </div>
+    <!------>
     <notifications
       class="Notification-custom"
       group="foo"
@@ -984,11 +988,12 @@ import vue from "vue";
 import Loading from "@/components/Loading";
 import SettingLog from "@/components/SettingLog";
 import Toasted from "vue-toasted";
-
+import ModelType from "../components/ModelType.vue";
 export default {
   components: {
     Loading,
     SettingLog,
+    ModelType,
   },
   data() {
     return {

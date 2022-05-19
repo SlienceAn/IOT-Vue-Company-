@@ -20,11 +20,24 @@ import '@fortawesome/fontawesome-free/css/v4-shims.css';
 Vue.use(Notifications);
 Vue.use(VueCookies);
 Vue.use(datePicker);
-
 Vue.config.productionTip = false
 axios.defaults.withCredentials = false
 Vue.component('downloadExcel', JsonExcel);
 
+//全域實例方法
+Vue.prototype.$getAxios = async (config, session) => {
+  let data = null;
+  await axios({
+    baseURL: "http://localhost:3000/api_v2",
+    headers: {
+      JSESSIONID: session
+    },
+    ...config
+  })
+    .then(res => data = res)
+    .catch(err => console.log(err))
+  return data
+}
 /* eslint-disable no-new */
 new Vue({
   el: '#app',
@@ -41,5 +54,4 @@ new Vue({
 //     to.meta.keepAlive = false;
 //   }
 //   next();
-
 // })

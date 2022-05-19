@@ -65,7 +65,7 @@
               <div v-if="idx < 15">{{ data }}</div>
               <img v-else style="width: 100px" :src="data" alt="missing" />
             </td>
-          </tr>
+          </tr>l
         </tbody>
       </table>
     </div>
@@ -124,6 +124,7 @@ export default {
       endTime: "",
       btnText: "匯出報表",
       downloadStatus: false,
+      arr: [],
     };
   },
   methods: {

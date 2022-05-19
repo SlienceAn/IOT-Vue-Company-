@@ -22,7 +22,6 @@
         </div>
       </div>
     </div>
-
     <Loading v-show="LoadingVisible" />
     <MinorPanel
       v-show="!LoadingVisible"
@@ -53,6 +52,7 @@
       :equalData="equallist"
       :negativeData="negativelist"
     />
+    <input type="file" @change="minify($event)" />
   </div>
 </template>
 <script>
@@ -180,6 +180,11 @@ export default {
     },
     IndexSelectPjid() {
       return this.IndexPjid;
+    },
+    minify(event) {
+      const file = event.target.files[0];
+      console.log(typeof file);
+      console.log(Object.values(file));
     },
   },
 };
