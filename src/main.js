@@ -28,7 +28,7 @@ Vue.component('downloadExcel', JsonExcel);
 Vue.prototype.$getAxios = async (config, session) => {
   let data = null;
   await axios({
-    baseURL: "http://localhost:3000/api_v2",
+    baseURL: process.env.NODE_ENV === "development" ? 'http://localhost:3000/api_v2' : 'http://www.jsene.com/iotcentral/api_v2',
     headers: {
       JSESSIONID: session
     },
@@ -47,11 +47,3 @@ new Vue({
   template: '<router-view/>'
 })
 
-// router.beforeEach((to, from, next) => {
-//   if (to.name == '健康度分析' || from.name == '健康度圖表') {
-//     to.meta.keepAlive = true;
-//   } else {
-//     to.meta.keepAlive = false;
-//   }
-//   next();
-// })
