@@ -8,12 +8,11 @@
       data-target="#modelTypePanel"
       data-toggle="collapse"
       type="button"
-      @click.prevent="postData"
     >
       ModelType變更
     </button>
-    <div v-if="section === 'panel'" class="collapse" id="modelTypePanel">
-      <div style="colo: red">*重要細項設定，請謹慎調整*</div>
+    <div v-if="section === 'panel'" class="collapse py-2" id="modelTypePanel">
+      <div style="color: red" class="mb-2">*重要細項設定，請謹慎調整*</div>
       <label
         v-for="item in modelData"
         :for="item.type"
@@ -26,10 +25,13 @@
           style="zoom: 1.5"
           class="mr-2"
           :value="item.type"
-          v-model="postData['modelType']"
+          v-model="modelType"
         />
         <span>{{ item.text }}</span>
       </label>
+      <button @click.prevent="postData" class="btn btn-primary">
+        確認變更
+      </button>
       <!-- <div class="form-row">
         <ToRenderVue
           v-for="val in total"
@@ -54,6 +56,14 @@ export default {
       type: String,
       required: true,
     },
+    pjid: {
+      type: String,
+      required: true,
+    },
+    stid: {
+      type: String,
+      required: true,
+    },
   },
   components: {
     Fragment,
@@ -61,8 +71,6 @@ export default {
   },
   data() {
     return {
-      pjid: "",
-      stid: "",
       passData:
         //測試資料-8001001資料
         {
@@ -102,13 +110,7 @@ export default {
         { STid: "8001002", Colno: 13, Parameter: "TVOCs", Unit: "Count" },
         { STid: "8001002", Colno: 14, Parameter: "CO", Unit: "Count" },
       ],
-      Upcount: {},
-      Upvalue: {},
-      postData: {
-        Pjid: "",
-        modelType: "",
-        content: "",
-      },
+      modelType: "",
       modelData: [
         {
           text: "溫、溼、10、2.5、TVOC",
@@ -131,6 +133,8 @@ export default {
           type: "P08-NPL_P",
         },
       ],
+      Upcount: {},
+      Upvalue: {},
     };
   },
   computed: {
@@ -138,25 +142,52 @@ export default {
       return this.item.length / 2;
     },
   },
-  mounted() {
-    const valueSet = {};
-    const countSet = {};
-    for (let i = 0; i < this.item.length / 2; i++) {
-      valueSet[`valueCh0${i}Zero`] = "";
-      valueSet[`valueCh0${i}Span`] = "";
-      countSet[`countCh0${i}Zero`] = "";
-      countSet[`countCh0${i}Span`] = "";
-    }
-    vue.set(this.$data, "Upvalue", valueSet);
-    vue.set(this.$data, "Upcount", countSet);
-  },
+  // mounted() {
+  //   const valueSet = {};
+  //   const countSet = {};
+  //   for (let i = 0; i < this.item.length / 2; i++) {
+  //     valueSet[`valueCh0${i}Zero`] = "";
+  //     valueSet[`valueCh0${i}Span`] = "";
+  //     countSet[`countCh0${i}Zero`] = "";
+  //     countSet[`countCh0${i}Span`] = "";
+  //   }
+  //   vue.set(this.$data, "Upvalue", valueSet);
+  //   vue.set(this.$data, "Upcount", countSet);
+  // },
   methods: {
     postData() {
+      if (
+        this.$parent.ProjectID == "請選擇專案代碼" ||
+        !this.$parent.ProjectID
+      ) {
+        this.$parent.testNotify("error", "請選擇專案代碼");
+        return;
+      }
+      if (!this.$parent.STID) {
+        this.$parent.testNotify("warn", "STID請勿空白");
+        return;
+      }
+      let WarningStr = this.$parent.STIDCheck();
+      if (WarningStr) {
+        this.$parent.testNotify(
+          "error",
+          `查詢${this.$parent.ProjectID}的STID必須是${WarningStr}開頭`
+        );
+        return;
+      }
+      if (!this.modelType) {
+        this.$parent.testNotify("error", "請勾選modelType");
+        return;
+      }
       const res = this.$getAxios(
         {
           method: "post",
           url: "/modelType",
-          data: {},
+          data: {
+            pjid: this.pjid,
+            stid: this.stid,
+            modelType: this.modelType,
+          },
         },
         vue.$cookies.get("JSESSIONID")
       );
@@ -165,7 +196,6 @@ export default {
   },
 };
 </script>
-
 <style scoped>
 .modelType:hover {
   cursor: pointer;

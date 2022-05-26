@@ -131,7 +131,12 @@
           >
             站台資訊設定
           </button>
-          <ModelType v-if="Premissions" section="button"/>
+          <ModelType
+            v-if="Premissions"
+            section="button"
+            :pjid="ProjectID"
+            :stid="STID"
+          />
         </p>
       </div>
       <!-------摺疊區塊--------->
@@ -953,7 +958,12 @@
         </div>
       </div>
       <!------------------------------------------>
-      <model-type v-if="Premissions" section="panel"/>
+      <ModelType
+        v-if="Premissions"
+        section="panel"
+        :pjid="ProjectID"
+        :stid="STID"
+      />
     </form>
     <!------------------------------------------>
     <div class="row" style="margin: 0px" v-show="!LoadingVisible">
@@ -987,7 +997,6 @@ import axios from "axios";
 import vue from "vue";
 import Loading from "@/components/Loading";
 import SettingLog from "@/components/SettingLog";
-import Toasted from "vue-toasted";
 import ModelType from "../components/ModelType.vue";
 export default {
   components: {
@@ -1072,6 +1081,7 @@ export default {
     };
   },
   mounted() {
+    console.log(this.$children)
     if (
       this.logins.ModifyPermissions == 5 ||
       this.logins.ModifyPermissions == 6 ||
