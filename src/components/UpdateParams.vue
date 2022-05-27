@@ -1081,7 +1081,6 @@ export default {
     };
   },
   mounted() {
-    console.log(this.$children)
     if (
       this.logins.ModifyPermissions == 5 ||
       this.logins.ModifyPermissions == 6 ||
