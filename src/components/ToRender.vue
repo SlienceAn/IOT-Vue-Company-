@@ -9,7 +9,10 @@ export default {
     value: { type: Number, required: true },
     count: { type: Number, required: true },
   },
-  methods: {},
+  methods: {
+    notify() {
+    },
+  },
   render() {
     return (
       <div class="col-4">

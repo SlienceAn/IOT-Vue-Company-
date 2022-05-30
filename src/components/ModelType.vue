@@ -32,11 +32,22 @@
       <button @click.prevent="postData" class="btn btn-primary">
         確認變更
       </button>
+      <div class="form-row">
+        <ToRenderVue
+          v-for="val in total"
+          :key="val"
+          :parameter="item[val - 1]['Parameter']"
+          :unit="item[val - 1]['Unit']"
+          :value="passData['Value' + val]"
+          :count="passData['Value' + (val + 8)]"
+        />
+      </div>
     </div>
   </Fragment>
 </template>
 <script>
 import vue from "vue";
+import ToRenderVue from "./ToRender.vue";
 import { Fragment } from "vue-fragment";
 export default {
   name: "ModelType",
@@ -56,9 +67,49 @@ export default {
   },
   components: {
     Fragment,
+    ToRenderVue,
   },
   data() {
     return {
+      passData:
+        //測試資料-8001001資料
+        {
+          Date_Time: "2022-05-24 11:21:00",
+          NextUpdateTime: "2022-05-24 11:41:00",
+          ProjID: "108023",
+          STID: "8001001",
+          IIT: "KS-8001001前鎮區-25(忠純124)",
+          Value1: 29.784,
+          Value2: 72.224,
+          Value3: 3.26,
+          Value4: 1.63,
+          Value5: 227.2,
+          Value6: 0.26,
+          Value7: null,
+          Value8: null,
+          Value9: 1967,
+          Value10: 109,
+          Value11: 3,
+          Value12: 2,
+          Value13: 2348,
+          Value14: 527,
+          Value15: null,
+          Value16: null,
+        },
+      item: [
+        { STid: "8001002", Colno: 1, Parameter: "TMP", Unit: "℃" },
+        { STid: "8001002", Colno: 2, Parameter: "HUM", Unit: "%" },
+        { STid: "8001002", Colno: 3, Parameter: "PM10", Unit: "ug/m3" },
+        { STid: "8001002", Colno: 4, Parameter: "PM2.5", Unit: "ug/m3" },
+        { STid: "8001002", Colno: 5, Parameter: "TVOCs", Unit: "ppb" },
+        { STid: "8001002", Colno: 6, Parameter: "CO", Unit: "ppm" },
+        { STid: "8001002", Colno: 9, Parameter: "TMP", Unit: "Count" },
+        { STid: "8001002", Colno: 10, Parameter: "HUM", Unit: "Count" },
+        { STid: "8001002", Colno: 11, Parameter: "PM10", Unit: "Count" },
+        { STid: "8001002", Colno: 12, Parameter: "PM2.5", Unit: "Count" },
+        { STid: "8001002", Colno: 13, Parameter: "TVOCs", Unit: "Count" },
+        { STid: "8001002", Colno: 14, Parameter: "CO", Unit: "Count" },
+      ],
       modelType: "",
       modelData: [
         {
@@ -82,7 +133,26 @@ export default {
           type: "P08-NPL_P",
         },
       ],
+      Upcount: {},
+      Upvalue: {},
     };
+  },
+  computed: {
+    total() {
+      return this.item.length / 2;
+    },
+  },
+  mounted() {
+    const valueSet = {};
+    const countSet = {};
+    for (let i = 0; i < this.item.length / 2; i++) {
+      valueSet[`valueCh0${i}Zero`] = "";
+      valueSet[`valueCh0${i}Span`] = "";
+      countSet[`countCh0${i}Zero`] = "";
+      countSet[`countCh0${i}Span`] = "";
+    }
+    vue.set(this.$data, "Upvalue", valueSet);
+    vue.set(this.$data, "Upcount", countSet);
   },
   methods: {
     postData() {
