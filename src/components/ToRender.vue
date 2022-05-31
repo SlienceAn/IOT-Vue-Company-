@@ -8,10 +8,25 @@ export default {
     unit: { type: String, required: true },
     value: { type: Number, required: true },
     count: { type: Number, required: true },
+    valueSpan: {
+      type: String,
+      required: false,
+    },
+    valueZero: {
+      type: String,
+      required: false,
+    },
+    countSpan: {
+      type: String,
+      required: false,
+    },
+    countZero: {
+      type: String,
+      required: false,
+    },
   },
   methods: {
-    notify() {
-    },
+    notify() {},
   },
   render() {
     return (
@@ -44,6 +59,7 @@ export default {
               inputmode="numeric"
               pattern="[0-9]*"
               type="text"
+              value={this.valueZero}
             />
           </div>
           <div class="form-group col-md-3">
@@ -54,6 +70,7 @@ export default {
               inputmode="numeric"
               pattern="[0-9]*"
               type="text"
+              value={this.valueSpan}
             />
           </div>
         </div>
@@ -76,6 +93,7 @@ export default {
               inputmode="numeric"
               pattern="[0-9]*"
               type="text"
+              value={this.countZero}
             />
           </div>
           <div class="form-group col-md-3">

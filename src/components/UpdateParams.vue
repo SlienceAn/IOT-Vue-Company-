@@ -957,13 +957,6 @@
           </div>
         </div>
       </div>
-      <!------------------------------------------>
-      <ModelType
-        v-if="Premissions"
-        section="panel"
-        :pjid="ProjectID"
-        :stid="STID"
-      />
     </form>
     <!------------------------------------------>
     <div class="row" style="margin: 0px" v-show="!LoadingVisible">

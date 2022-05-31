@@ -37,7 +37,7 @@ Vue.prototype.$getAxios = async (config, session) => {
     .then(res => data = res)
     .catch(err => console.log(err))
   return data
-}
+} 
 /* eslint-disable no-new */
 new Vue({
   el: '#app',
