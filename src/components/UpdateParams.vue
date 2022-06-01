@@ -688,7 +688,6 @@
               </div>
             </div>
           </div>
-          <!--------------------->
           <div class="col-4" v-if="isHaveChannel05">
             <div class="form-row">
               <label v-if="itemlist != ''" class="labelviewChannelItem"
@@ -783,7 +782,6 @@
               </div>
             </div>
           </div>
-          <!---------------------->
           <div class="col-4" v-if="isHaveChannel05">
             <div class="form-row">
               <label v-if="itemlist != ''" class="labelviewChannelItem"
@@ -880,7 +878,6 @@
           </div>
         </div>
       </div>
-      <!-------------------------------->
       <div class="collapse" id="WifiPanel">
         <div class="form-row">
           <label style="color: red">*調整後請確認感測器上線狀態*</label>
@@ -906,7 +903,6 @@
           </div>
         </div>
       </div>
-      <!------------------------------------>
       <div class="collapse" id="DetailPanel">
         <div class="form-row">
           <label style="color: red">*重要細項設定，請謹慎調整*</label>
@@ -944,7 +940,6 @@
           </div>
         </div>
       </div>
-      <!------------------------------------------>
       <div class="collapse" id="PlatformPanel">
         <div class="form-row">
           <label style="color: red">*重要細項設定，請謹慎調整*</label>
@@ -958,7 +953,6 @@
         </div>
       </div>
     </form>
-    <!------------------------------------------>
     <div class="row" style="margin: 0px" v-show="!LoadingVisible">
       <button class="btn btn-primary" @click="postSetting">送出</button>
       <div class="col-md-2">
@@ -974,7 +968,6 @@
         </div>
       </div>
     </div>
-    <!------>
     <notifications
       class="Notification-custom"
       group="foo"

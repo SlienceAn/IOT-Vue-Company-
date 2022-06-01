@@ -28,7 +28,7 @@ Vue.component('downloadExcel', JsonExcel);
 Vue.prototype.$getAxios = async (config, session) => {
   let data = null;
   await axios({
-    baseURL: process.env.NODE_ENV === "development" ? 'http://localhost:3000/api_v2' : 'http://www.jsene.com/iotcentral/api_v2',
+    baseURL: 'http://192.168.3.223/iotcentral',
     headers: {
       JSESSIONID: session
     },
@@ -37,7 +37,7 @@ Vue.prototype.$getAxios = async (config, session) => {
     .then(res => data = res)
     .catch(err => console.log(err))
   return data
-} 
+}
 /* eslint-disable no-new */
 new Vue({
   el: '#app',

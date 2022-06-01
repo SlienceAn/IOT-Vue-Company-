@@ -1,5 +1,5 @@
 <template>
-  <Fragment>
+  <span>
     <button
       aria-controls="modelTypePanel"
       aria-expanded="false"
@@ -13,7 +13,9 @@
       <div class="card-header">選擇ModelType</div>
       <div class="card-body">
         <div id="modelTypePanel">
-          <div style="color: red" class="mb-2 bolder">*重要細項設定，請謹慎調整*</div>
+          <div style="color: red" class="mb-2 bolder">
+            *重要細項設定，請謹慎調整*
+          </div>
           <label
             v-for="item in modelData"
             :for="item.type"
@@ -39,11 +41,10 @@
         <button @click.prevent="cancel" class="btn btn-danger">取消</button>
       </div>
     </div>
-  </Fragment>
+  </span>
 </template>
 <script>
 import vue from "vue";
-import { Fragment } from "vue-fragment";
 export default {
   name: "ModelType",
   props: {
@@ -59,9 +60,6 @@ export default {
       type: String,
       required: true,
     },
-  },
-  components: {
-    Fragment,
   },
   data() {
     return {
