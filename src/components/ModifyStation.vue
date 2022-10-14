@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import vue from "vue";
+import vue from "vue"; 
 import axios from "axios";
 import { RecordChanging } from "@/API/apis.js";
 export default {

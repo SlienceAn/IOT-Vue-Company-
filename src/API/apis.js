@@ -1,8 +1,7 @@
 
-export let IP = ''
-// process.env.NODE_ENV === "development" ? IP = 'http://localhost:3000' : IP = 'http://www.jsene.com/iotcentral'
+export let IP = process.env.NODE_ENV === "development" ? 'http://localhost:3000' : 'https://www.jsene.com/iotcentral'
 // 測試用
-IP = 'http://192.168.3.223/iotcentral'//測試機 
+// IP = 'http://192.168.3.223/iotcentral/api_v2'//測試機 
 
 export const Switchs = IP + "/api_v2/switch/";
 export const AllLost = IP + "/api_v2/alllost/";

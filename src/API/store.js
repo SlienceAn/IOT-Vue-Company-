@@ -36,8 +36,7 @@ export const Device1MCheck = [{
 {
     id: 7,
     value: "其他"
-}
-]
+}]
 export const Device50M = [
     {
         id: 1,
@@ -45,7 +44,7 @@ export const Device50M = [
     },
     {
         id: 2,
-        value: "金爐燃燒"
+        value: "金爐"
     },
     {
         id: 3,
@@ -57,6 +56,14 @@ export const Device50M = [
     },
     {
         id: 5,
+        value: "工廠煙道。煙囪排放口"
+    },
+    {
+        id: 6,
+        value: "工廠排風扇"
+    },
+    {
+        id: 7,
         value: "其他"
     }
 ]

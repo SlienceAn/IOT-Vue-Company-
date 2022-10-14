@@ -2,9 +2,6 @@
   <div>
     <Loading v-show="LoadingVisible" />
     <div v-show="!LoadingVisible">
-      <!-- <div class="mt-3 mb-3">
-        <input type="text" v-model="stid" placeholder="輸入STID" />
-      </div> -->
       <div class="card">
         <div class="card-header bg-dark text-white">感測器周圍環境影像資料</div>
         <div class="card-body">
@@ -169,7 +166,9 @@ export default {
           if (res.data.status != 200) {
             this.testNotify("error", res.data.message);
           } else {
+            console.log(this.FormData);
             alert(res.data.message);
+
             this.Init();
           }
           this.LoadingVisible = false;

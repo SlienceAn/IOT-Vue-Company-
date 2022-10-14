@@ -724,7 +724,7 @@
                 <input
                   class="form-control"
                   id="Ch05ValueS"
-                  inputmode="numeric"
+                  inputmode="numeric"  
                   pattern="[0-9]*"
                   type="text"
                   v-model="Upvalue.valueCh06Span"
