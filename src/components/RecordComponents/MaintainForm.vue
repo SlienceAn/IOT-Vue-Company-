@@ -120,7 +120,12 @@ export default {
       const file = event.target.files[0];
       const imgfile = URL.createObjectURL(file);
       const imgid = event.target.id;
-      this.FormData[imgid] = file;
+      // this.FormData[imgid] = file;
+      this.$minifyImg(file, imgid)
+        .then((res) => {
+          this.FormData[imgid] = res;
+        })
+        .catch((err) => console.log(err));
       switch (imgid) {
         case "east":
           this.east = imgfile;

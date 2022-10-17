@@ -22,7 +22,6 @@ Vue.use(datePicker);
 Vue.config.productionTip = false
 axios.defaults.withCredentials = false
 Vue.component('downloadExcel', JsonExcel);
-
 //全域實例方法
 Vue.prototype.$getAxios = async (config, session) => {
   let data = null;
@@ -37,7 +36,28 @@ Vue.prototype.$getAxios = async (config, session) => {
     .catch(err => console.log(err))
   return data
 }
-/* eslint-disable no-new */
+
+Vue.prototype.$minifyImg = (ctx, name) => {
+  return new Promise((resolve) => {
+    let compressImg;
+    //4:5
+    const width = 2000;
+    const height = 2500;
+    const img = new Image();
+    img.src = URL.createObjectURL(ctx);
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    img.onload = () => {
+      canvas.width = width;
+      canvas.height = height;
+      context.drawImage(img, 0, 0, width, height);
+    };
+    canvas.toBlob((blob) => {
+      compressImg = new File([blob], `${name}`, { type: "image/jpeg" });
+      resolve(compressImg);
+    });
+  });
+}
 new Vue({
   el: '#app',
   router,
