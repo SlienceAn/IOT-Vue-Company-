@@ -41,21 +41,23 @@ Vue.prototype.$minifyImg = (ctx, name) => {
   return new Promise((resolve) => {
     let compressImg;
     //4:5
-    const width = 2000;
-    const height = 2500;
-    const img = new Image();
-    img.src = URL.createObjectURL(ctx);
+    const width = 800;
+    const height = 1000;
+    const scale = 0.5;
+    const outType = "image/jpeg";
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
+    const img = new Image();
+    img.src = URL.createObjectURL(ctx);
     img.onload = () => {
       canvas.width = width;
       canvas.height = height;
       context.drawImage(img, 0, 0, width, height);
+      canvas.toBlob((blob) => {
+        compressImg = new File([blob], name, { type: outType });
+        resolve(compressImg);
+      }, outType, scale);
     };
-    canvas.toBlob((blob) => {
-      compressImg = new File([blob], `${name}`, { type: "image/jpeg" });
-      resolve(compressImg);
-    });
   });
 }
 new Vue({
