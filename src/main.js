@@ -36,28 +36,31 @@ Vue.prototype.$getAxios = async (config, session) => {
     .catch(err => console.log(err))
   return data
 }
-
+//file size unit => bytes
 Vue.prototype.$minifyImg = (ctx, name) => {
   return new Promise((resolve) => {
     let compressImg;
-    //4:5
-    const width = 800;
-    const height = 1000;
-    const scale = 0.5;
-    const outType = "image/jpeg";
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("2d");
-    const img = new Image();
-    img.src = URL.createObjectURL(ctx);
-    img.onload = () => {
-      canvas.width = width;
-      canvas.height = height;
-      context.drawImage(img, 0, 0, width, height);
-      canvas.toBlob((blob) => {
-        compressImg = new File([blob], name, { type: outType });
-        resolve(compressImg);
-      }, outType, scale);
-    };
+    if (ctx.size / 1024 > 250) {
+      const width = 800;
+      const height = 1000;
+      const scale = 0.5;
+      const outType = "image/jpeg";
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      const img = new Image();
+      img.src = URL.createObjectURL(ctx);
+      img.onload = () => {
+        canvas.width = width;
+        canvas.height = height;
+        context.drawImage(img, 0, 0, width, height);
+        canvas.toBlob((blob) => {
+          compressImg = new File([blob], name, { type: outType });
+          resolve(compressImg);
+        }, outType, scale);
+      };
+    } else {
+      resolve(ctx)
+    }
   });
 }
 new Vue({
