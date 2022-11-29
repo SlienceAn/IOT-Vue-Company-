@@ -53,19 +53,34 @@
             <th v-for="f in field" :key="f">
               {{ f }}
             </th>
+            <th>設備外觀檢查</th>
+            <th>設備內檢查清理</th>
+            <th>設備周邊遮蔽檢查</th>
+            <th>周界50公尺排放源</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="item in resData" :key="item">
+          <tr v-for="(item, idx) in resData" :key="item">
             <td
-              v-for="(data, key, idx) in item"
+              v-for="data in item"
               :key="data"
               style="vertical-align: middle; text-align: center"
             >
-              <div v-if="idx < 15">{{ data }}</div>
-              <img v-else style="width: 100px" :src="data" alt="missing" />
+              {{ data }}
             </td>
-          </tr>l
+            <td>
+              <img style="width: 100px" :src="imgList[idx].East" alt="East" />
+            </td>
+            <td>
+              <img style="width: 100px" :src="imgList[idx].West" alt="West" />
+            </td>
+            <td>
+              <img style="width: 100px" :src="imgList[idx].South" alt="South" />
+            </td>
+            <td>
+              <img style="width: 100px" :src="imgList[idx].North" alt="North" />
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -114,10 +129,6 @@ export default {
         "確認感測器數值是否穩定",
         "維運檢修紀錄",
         "感測器遷移評估",
-        "設備外觀檢查",
-        "設備內檢查清理",
-        "設備周邊遮蔽檢查",
-        "周界50公尺排放源檢查",
       ],
       resData: [],
       startTime: "",
@@ -125,6 +136,7 @@ export default {
       btnText: "匯出報表",
       downloadStatus: false,
       arr: [],
+      imgList: [],
     };
   },
   methods: {
@@ -141,7 +153,15 @@ export default {
             `${ExcelLink}?start=${this.startTime}&end=${this.endTime}&place=${this.place}`
           )
           .then((res) => {
-            this.resData = res.data;
+            for (const i in res.data) {
+              this.resData.push(res.data[i]["result"]);
+              this.imgList.push({
+                East: `http://www.jsene.com/iotcentral/api/files/${res.data[i].BookID}/east.jpeg`,
+                North: `http://www.jsene.com/iotcentral/api/files/${res.data[i].BookID}/north.jpeg`,
+                West: `http://www.jsene.com/iotcentral/api/files/${res.data[i].BookID}/west.jpeg`,
+                South: `http://www.jsene.com/iotcentral/api/files/${res.data[i].BookID}/south.jpeg`,
+              });
+            }
           })
           .catch((err) => {
             console.log(err);
@@ -151,10 +171,23 @@ export default {
     postExcel() {
       this.btnText = "正在匯出報表...";
       this.downloadStatus = true;
+      const postData = JSON.parse(JSON.stringify(this.resData));
+      for (const i in postData) {
+        postData[i]["East"] = this.imgList[i]["East"];
+        postData[i]["South"] = this.imgList[i]["South"];
+        postData[i]["West"] = this.imgList[i]["West"];
+        postData[i]["North"] = this.imgList[i]["North"];
+      }
       const params = {
         params: {
-          data: this.resData,
-          field: this.field,
+          data: postData,
+          field: [
+            ...this.field,
+            "設備外觀檢查",
+            "設備內檢查清理",
+            "設備周邊遮蔽檢查",
+            "周界50公尺排放源",
+          ],
         },
       };
       const response = {

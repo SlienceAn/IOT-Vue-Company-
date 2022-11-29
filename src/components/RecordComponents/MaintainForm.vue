@@ -145,8 +145,10 @@ export default {
       var PhotoCount = 0;
       fd.append("STID", this.stid);
       for (var item in this.FormData) {
+        console.log("FormData", this.FormData);
         PhotoCount++;
         fd.append(item, this.FormData[item]);
+        console.log("fd",fd)
       }
       if (PhotoCount <= 0) {
         this.testNotify("warn", "未選擇照片");

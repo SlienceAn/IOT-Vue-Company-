@@ -118,7 +118,7 @@ export default {
   },
   async created() {
     this.stid_number = this.$route.query.stid;
-    await axios
+    await axios   
       .post(
         RecordCheck,
         {
