@@ -220,9 +220,16 @@ export default {
         { urls: "/IotHealth", i: "assignment", text: "健康度分析" },
       ],
       routeDataAnotherFeatures: [
-        { urls: "/MaintainForm", i: "image", text: "上傳巡檢維護照片" },
+        // { urls: "/MaintainForm", i: "image", text: "上傳巡檢維護照片" },
         { urls: "/MaintainImgDownload", i: "image", text: "下載巡檢維護照片" },
         { urls: "/ReportExcel", i: "image", text: "查詢巡檢表報表" },
+        {
+          urls: `/ExcelUpload/${
+            JSON.parse(Decrypt(localStorage.getItem("AccountInfo")))["Name"]
+          }`,
+          i: "upload_file",
+          text: "上傳Excel",
+        },
       ],
       lastupdatetime: null,
       DisableShowUpdate: null,

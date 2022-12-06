@@ -724,7 +724,7 @@
                 <input
                   class="form-control"
                   id="Ch05ValueS"
-                  inputmode="numeric"  
+                  inputmode="numeric"
                   pattern="[0-9]*"
                   type="text"
                   v-model="Upvalue.valueCh06Span"
@@ -977,10 +977,10 @@
 </template>
 
 <script>
+import vue from "vue";
 import { Values, Item, Setting, Preset } from "@/API/apis";
 import { Decrypt } from "@/API/AES";
 import axios from "axios";
-import vue from "vue";
 import Loading from "@/components/Loading";
 import SettingLog from "@/components/SettingLog";
 import ModelType from "../components/ModelType.vue";

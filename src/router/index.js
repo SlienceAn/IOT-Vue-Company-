@@ -13,6 +13,7 @@ import MaintainForm from '@/components/RecordComponents/MaintainForm'
 import MaintainImgDownload from '@/components/RecordComponents/MaintainImgDownload'
 import ModifyStation from '@/components/ModifyStation'
 import ReportExcel from '@/components/RecordComponents/ReportExcel'
+import ExcelUpload from '@/components/ExcelUpload'
 Vue.use(Router)
 
 export default new Router({
@@ -63,7 +64,6 @@ export default new Router({
           path: '/IotHealth',
           name: '健康度分析',
           component: IotHealth,
-
         },
         {
           path: '/HealthChart',
@@ -79,6 +79,12 @@ export default new Router({
           path: '/MaintainImgDownload',
           name: '感測器巡檢維護照片下載',
           component: MaintainImgDownload
+        },
+        {
+          path: '/ExcelUpload/:userName',
+          name: '上傳Excel',
+          component: ExcelUpload,
+          props: true
         },
         {
           path: '/ReportExcel',
