@@ -1,7 +1,15 @@
 <template>
   <div>
-    <label for="file" class="btn btn-info m-0">
-      選擇檔案
+    <h5 class="text-danger d-flex align-items-center">
+      <i class="material-icons mr-2" style="font-size: 30px">warning</i>
+      <strong>僅能上傳.xlsx檔案類型，並將欲修改資料放在工作頁第一頁</strong>
+      <i class="material-icons" style="font-size: 30px">priority_high</i>
+      <i class="material-icons" style="font-size: 30px">priority_high</i>
+      <i class="material-icons" style="font-size: 30px">priority_high</i>
+    </h5>
+    <label for="file" class="btn btn-info m-0 d-inline-flex align-items-center">
+      <i class="material-icons">upload_file</i>
+      <span>選擇檔案</span>
       <input
         id="file"
         type="file"
@@ -9,10 +17,16 @@
         style="display: none"
       />
     </label>
-    <button v-if="isShow" class="btn btn-info" @click="postData">
-      確認送出
+    <button
+      v-if="this.SheetJson.length !== 0"
+      class="btn btn-info d-inline-flex"
+      @click="postData"
+    >
+      <i class="material-icons">upload</i>
+      送出
     </button>
-    <div v-if="isShow" class="w-100 table-box mt-2">
+    <Loading v-if="loading" />
+    <div v-if="this.SheetJson.length !== 0" class="w-100 table-box mt-2">
       <table class="table table-bordered table-striped bg-white p-0">
         <thead>
           <tr>
@@ -21,11 +35,22 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(row, idx) in SheetJson" :key="row">
+          <tr
+            v-for="(row, idx) in SheetJson"
+            :key="row"
+            @mouseenter="getRow(idx + 1)"
+          >
             <td>
               <strong>{{ idx + 1 }}</strong>
             </td>
-            <td v-for="column in row" :key="column + idx">{{ column }}</td>
+            <td
+              v-for="(column, name, col) in row"
+              :key="column + col"
+              @mouseenter="getCol(col, 'enter')"
+              @mouseleave="getCol(col, 'leave')"
+            >
+              {{ column }}
+            </td>
           </tr>
         </tbody>
       </table>
@@ -35,7 +60,10 @@
 
 <script>
 import * as XLSX from "xlsx/xlsx.mjs";
+import Loading from "./Loading.vue";
+import axios from "axios";
 export default {
+  components: { Loading },
   props: {
     userName: {
       type: String,
@@ -44,43 +72,100 @@ export default {
   },
   data() {
     return {
+      file: null,
       SheetJson: [],
       header: [],
-      isShow: false,
+      loading: false,
     };
   },
   methods: {
     upload(event) {
-      const file = event.target.files[0];
+      this.file = event.target.files[0];
       const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: "array" });
-          const sheetName = workbook.SheetNames[0];
-          const worksheet = workbook.Sheets[sheetName];
-          const sheetData = XLSX.utils.sheet_to_json(worksheet).slice(0, 30);
-          this.SheetJson = sheetData;
-          this.header = Object.keys(this.SheetJson[0]);
-          // if (this.header.includes("IIT")) {
-          //   alert("Excel欄位含有IIT");
-          //   return;
-          // }
-          //STtype STName STName_TW Lat Lng County Town AreaType Area Desc Alt
-          this.isShow = true;
-        } catch (err) {
-          alert(err + ", 請上傳正確的Excel格式");
-        }
-      };
-      reader.readAsArrayBuffer(file);
+      if (
+        this.file &&
+        this.file.type ===
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ) {
+        reader.onload = (e) => {
+          try {
+            this.loading = true;
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+            const sheetName = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[sheetName];
+            const sheetData = XLSX.utils.sheet_to_json(worksheet).slice(0, 10);
+            const filterData = [];
+            for (const i in sheetData)
+              filterData.push({
+                PJid: sheetData[i]["PJid"],
+                STid: sheetData[i]["STid"],
+                STtype: sheetData[i]["STtype"],
+                STName: sheetData[i]["STName"],
+                STName_TW: sheetData[i]["STName_TW"],
+                Lat: sheetData[i]["Lat"],
+                Lng: sheetData[i]["Lng"],
+                County: sheetData[i]["County"],
+                Town: sheetData[i]["Town"],
+                AreaType: sheetData[i]["AreaType"],
+                Area: sheetData[i]["Area"],
+                Desc: sheetData[i]["Desc"],
+                Alt: sheetData[i]["Alt"],
+              });
+            this.SheetJson = [...filterData];
+            this.header = Object.keys(this.SheetJson[0]);
+            this.loading = false;
+          } catch (err) {
+            this.loading = false;
+            alert(err + ", 請上傳正確的Excel格式");
+          }
+        };
+        reader.readAsArrayBuffer(this.file);
+      } else {
+        alert("請上傳正確的Excel格式");
+      }
     },
-    postData() {
-      const data = {
-        user: this.userName,
-        time: new Date(),
-        action: "upload",
-        data: this.SheetJson,
-      };
+    //排
+    getRow(row) {
+      const tab = document.querySelector("table");
+      const tr = tab.getElementsByTagName("tr");
+      tr[row].classList.add("row-hover");
+    },
+    //列
+    getCol(col, event) {
+      const tab = document.querySelector("table");
+      const tr = tab.getElementsByTagName("tr");
+      const th = tab.getElementsByTagName("th");
+      if (event === "enter") {
+        th[col + 1].classList.add("col-hover");
+        for (let i = 1; i < tr.length; i++) {
+          tr[i].getElementsByTagName("td")[col + 1].classList.add("col-hover");
+        }
+      }
+      if (event === "leave") {
+        th[col + 1].classList.remove("col-hover");
+        for (let i = 1; i < tr.length; i++) {
+          tr[i]
+            .getElementsByTagName("td")
+            [col + 1].classList.remove("col-hover");
+        }
+      }
+    },
+    async postData() {
+      const isPost = confirm("確認送出資料嗎?");
+      if (isPost) {
+        const params = {
+          user: this.userName,
+          time: new Date(),
+          action: "upload",
+          data: this.SheetJson,
+        };
+        console.log(params);
+        //測試
+        const res = await axios.put("http://localhost:3000/api_v2/quit", {
+          params,
+        });
+      }
     },
   },
 };
@@ -89,10 +174,7 @@ export default {
 <style scoped>
 .table-box {
   overflow: scroll;
-  max-height: 70vh;
-}
-table {
-  overflow: visible;
+  max-height: 75vh;
 }
 td,
 th {
@@ -122,30 +204,9 @@ tbody tr td:first-child {
 td:hover {
   cursor: pointer;
 }
-td:hover::after {
-  content: "";
-  position: absolute;
-  width: 10000px;
-  height: 100%;
-  top: 0;
-  left: -5000px;
-  outline: 0.75px solid rgb(0, 0, 0);
-  z-index: 5;
-  background-color: #17a2b8;
-  opacity: 0.2;
-  pointer-events: none;
-}
-td:hover::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 5000px;
-  top: -1000px;
-  left: 0px;
-  outline: 0.75px solid rgb(0, 0, 0);
-  z-index: 4;
-  background-color: #17a2b8;
-  opacity: 0.2;
-  pointer-events: none;
+.col-hover,
+.row-hover:hover {
+  background-color: #59dca8 !important;
+  text-shadow: 0px 0px 1px rgb(0, 0, 0);
 }
 </style>
