@@ -1,14 +1,13 @@
 <template>
   <div>
     <h5 class="text-danger d-flex align-items-center">
-      <i class="material-icons mr-2" style="font-size: 30px">warning</i>
+      <i class="material-icons mr-2" style="font-size: 45px">warning</i>
       <strong>僅能上傳.xlsx檔案類型，並將欲修改資料放在工作頁第一頁</strong>
       <i class="material-icons" style="font-size: 30px">priority_high</i>
-      <i class="material-icons" style="font-size: 30px">priority_high</i>
-      <i class="material-icons" style="font-size: 30px">priority_high</i>
+      <i class="material-icons mr-2" style="font-size: 45px">warning</i>
     </h5>
     <label for="file" class="btn btn-info m-0 d-inline-flex align-items-center">
-      <i class="material-icons">upload_file</i>
+      <i class="material-icons mr-1">upload_file</i>
       <span>選擇檔案</span>
       <input
         id="file"
@@ -22,8 +21,8 @@
       class="btn btn-info d-inline-flex"
       @click="postData"
     >
-      <i class="material-icons">upload</i>
-      送出
+      <i class="material-icons mr-1">upload</i>
+      <span>送出</span>
     </button>
     <Loading v-if="loading" />
     <div v-if="this.SheetJson.length !== 0" class="w-100 table-box mt-2">
@@ -87,36 +86,57 @@ export default {
         this.file.type ===
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       ) {
+        this.loading = true;
+        this.SheetJson = [];
         reader.onload = (e) => {
           try {
-            this.loading = true;
             const data = new Uint8Array(e.target.result);
             const workbook = XLSX.read(data, { type: "array" });
             const sheetName = workbook.SheetNames[0];
             const worksheet = workbook.Sheets[sheetName];
-            const sheetData = XLSX.utils.sheet_to_json(worksheet).slice(0, 10);
+            const sheetData = XLSX.utils.sheet_to_json(worksheet).slice(0, 87);
             const filterData = [];
+            // const useData = [
+            //   "PJid",
+            //   "STid",
+            //   "STtype",
+            //   "STName",
+            //   "STName_Tw",
+            //   "Lat",
+            //   "Lng",
+            //   "County",
+            //   "Town",
+            //   "AreaType",
+            //   "Area",
+            //   "Desc",
+            //   "Alt",
+            // ];
             for (const i in sheetData)
               filterData.push({
-                PJid: sheetData[i]["PJid"],
-                STid: sheetData[i]["STid"],
-                STtype: sheetData[i]["STtype"],
-                STName: sheetData[i]["STName"],
-                STName_TW: sheetData[i]["STName_TW"],
-                Lat: sheetData[i]["Lat"],
-                Lng: sheetData[i]["Lng"],
-                County: sheetData[i]["County"],
-                Town: sheetData[i]["Town"],
-                AreaType: sheetData[i]["AreaType"],
-                Area: sheetData[i]["Area"],
-                Desc: sheetData[i]["Desc"],
-                Alt: sheetData[i]["Alt"],
+                PJid: sheetData[i]["PJid"] ? sheetData[i]["PJid"] : "",
+                STid: sheetData[i]["STid"] ? sheetData[i]["STid"] : "",
+                STtype: sheetData[i]["STtype"] ? sheetData[i]["STtype"] : "",
+                STName: sheetData[i]["STName"] ? sheetData[i]["STName"] : "",
+                STName_TW: sheetData[i]["STName_TW"]
+                  ? sheetData[i]["STName_TW"]
+                  : "",
+                Lat: sheetData[i]["Lat"] ? sheetData[i]["Lat"] : "",
+                Lng: sheetData[i]["Lng"] ? sheetData[i]["Lng"] : "",
+                County: sheetData[i]["County"] ? sheetData[i]["County"] : "",
+                Town: sheetData[i]["Town"] ? sheetData[i]["Town"] : "",
+                AreaType: sheetData[i]["AreaType"]
+                  ? sheetData[i]["AreaType"]
+                  : "",
+                Area: sheetData[i]["Area"] ? sheetData[i]["Area"] : "",
+                Desc: sheetData[i]["Desc"] ? sheetData[i]["Desc"] : "",
+                Alt: sheetData[i]["Alt"] ? sheetData[i]["Alt"] : "",
               });
             this.SheetJson = [...filterData];
             this.header = Object.keys(this.SheetJson[0]);
             this.loading = false;
           } catch (err) {
             this.loading = false;
+            this.SheetJson = [];
             alert(err + ", 請上傳正確的Excel格式");
           }
         };
@@ -160,11 +180,12 @@ export default {
           action: "upload",
           data: this.SheetJson,
         };
-        console.log(params);
-        //測試
-        const res = await axios.put("http://localhost:3000/api_v2/quit", {
-          params,
-        });
+        const forms = new FormData();
+        forms.append("json", JSON.stringify(params));
+        axios
+          .post("http://192.168.3.71:80/post/dc/Update/iot", forms)
+          .then((res) => console.log(res))
+          .catch((err) => console.log(err));
       }
     },
   },
