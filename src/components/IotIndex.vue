@@ -74,7 +74,16 @@
                 <p style="margin-left: 1rem">比對系統(另開新頁)</p>
               </a>
             </li>
-
+            <li class="list-group-item">
+              <router-link
+                to="/AIOT/Demo"
+                style="display: flex"
+                @click.native="CloseSide"
+              >
+                <i class="material-icons">dashboard</i>
+                <p style="margin-left: 1rem">Demo</p>
+              </router-link>
+            </li>
             <div
               class="footer-copyright text-center py-3"
               id="footer-updatetime"

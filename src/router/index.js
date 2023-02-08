@@ -14,6 +14,7 @@ import MaintainImgDownload from '@/components/RecordComponents/MaintainImgDownlo
 import ModifyStation from '@/components/ModifyStation'
 import ReportExcel from '@/components/RecordComponents/ReportExcel'
 import ExcelUpload from '@/components/ExcelUpload'
+import Demo from '@/components/AIOT/Demo'
 Vue.use(Router)
 
 export default new Router({
@@ -96,6 +97,11 @@ export default new Router({
           name: '一換一設定頁',
           component: ModifyStation,
           props: true
+        },
+        {
+          path: '/AIOT/Demo',
+          name: 'AIOT-Demo',
+          component: Demo
         }
       ]
     },
