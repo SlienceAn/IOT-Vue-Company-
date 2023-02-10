@@ -3,7 +3,7 @@
     <div class="form-inline mb-2">
       <label for="pjid" class="mr-2">
         <span class="mr-2"><strong>PJID</strong></span>
-        <select class="form-control">
+        <select class="form-control" v-model="pjid">
           <option disabled selected>請選擇專案代碼</option>
           <option
             v-for="(item, index) in ProjectData"
@@ -70,6 +70,7 @@ export default {
       table: "d-none",
       text: "d-none",
       show: null,
+      url: "http://localhost:3000/api_AIOT",
       ProjectData: JSON.parse(
         Decrypt(localStorage.getItem("AccountInfo"))
       ).ProjectPermissions.split(","),
@@ -85,11 +86,10 @@ export default {
       } else {
         axios({
           method: "GET",
-          url: "http://localhost:3000/api_AIOT",
+          url: this.url,
           params: {
             pjid: this.pjid,
             stid: this.stid,
-            status: this.status,
           },
         })
           .then((res) => {
@@ -102,7 +102,7 @@ export default {
               this.text = "d-none";
             }
           })
-          .catch((err) => console.log(err));
+          .catch((err) => alert(err));
       }
     },
     sumbit() {
@@ -111,11 +111,15 @@ export default {
       } else {
         axios({
           method: "POST",
-          url: "http://localhost:3000/api_AIOT",
-          data: {},
+          url: this.url,
+          data: {
+            stid: this.stid,
+            refStid: this.refStid,
+            status: this.status,
+          },
         })
           .then((res) => console.log(res))
-          .catch((err) => console.log(err));
+          .catch((err) => alert(err));
       }
     },
   },
