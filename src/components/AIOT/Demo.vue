@@ -21,16 +21,20 @@
       <button class="btn btn-info" @click="getData()">輸入</button>
     </div>
     <div :class="table">
-      <table class="table table-bordered table-striped bg-white p-0">
+      <table
+        class="table table-bordered table-striped bg-white p-0 text-center p-0"
+      >
         <thead>
           <tr>
-            <th>PJID</th>
             <th>STID</th>
             <th>STName_TW</th>
-            <th>IIT</th>
-            <th>actSWOnLine</th>
+            <th>當前</th>
             <th>修改</th>
             <th>參考STID</th>
+            <th>SWCH5</th>
+            <th>SWCH6</th>
+            <th>SWCH7</th>
+            <th>SWCH8</th>
           </tr>
         </thead>
         <tbody>
@@ -38,13 +42,25 @@
             <td v-for="val in i" :key="val">{{ val }}</td>
             <td>
               <select class="form-control" v-model="status">
-                <option value="0">Switch disabled</option>
-                <option value="1">Switch Enabled (強制產值)</option>
-                <option value="2">Switch Enabled while lacking</option>
+                <option>0</option>
+                <option>1</option>
+                <option>2</option>
               </select>
             </td>
             <td>
               <input class="form-control" type="text" v-model="refStid" />
+            </td>
+            <td>
+              <input class="form-control" type="text" v-model="swch5" />
+            </td>
+            <td>
+              <input class="form-control" type="text" v-model="swch6" />
+            </td>
+            <td>
+              <input class="form-control" type="text" v-model="swch7" />
+            </td>
+            <td>
+              <input class="form-control" type="text" v-model="swch8" />
             </td>
           </tr>
         </tbody>
@@ -65,8 +81,12 @@ export default {
     return {
       pjid: "",
       stid: "",
-      refStid: "",
-      status: "",
+      refStid: null,
+      swch5: null,
+      swch6: null,
+      swch7: null,
+      swch8: null,
+      status: null,
       table: "d-none",
       text: "d-none",
       show: null,
@@ -114,12 +134,32 @@ export default {
           url: this.url,
           data: {
             stid: this.stid,
-            refStid: this.refStid,
             status: this.status,
+            refStid: this.filterString(this.refStid),
+            swch5: this.filterString(this.swch5),
+            swch6: this.filterString(this.swch6),
+            swch7: this.filterString(this.swch7),
+            swch8: this.filterString(this.swch8),
           },
         })
-          .then((res) => console.log(res))
-          .catch((err) => alert(err));
+          .then((res) => {
+            console.log(res);
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
+    },
+    filterString(val) {
+      if (val === null) {
+        return val;
+      } else {
+        return val
+          .trim()
+          .split(",")
+          .filter((el) => el !== "")
+          .map((el) => el.trim())
+          .join(",");
       }
     },
   },
@@ -129,5 +169,12 @@ export default {
 <style scoped>
 .status {
   zoom: 2;
+}
+table th {
+  white-space: nowrap;
+}
+table td {
+  vertical-align: middle;
+  padding: 0.3rem;
 }
 </style>
