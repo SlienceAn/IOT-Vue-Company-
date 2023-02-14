@@ -38,29 +38,49 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="i in show" :key="i">
+          <tr v-for="(i, idx) in show" :key="i.stid">
             <td v-for="val in i" :key="val">{{ val }}</td>
             <td>
-              <select class="form-control" v-model="status">
+              <select class="form-control" v-model="list[idx]['status']">
                 <option>0</option>
                 <option>1</option>
                 <option>2</option>
               </select>
             </td>
             <td>
-              <input class="form-control" type="text" v-model="refStid" />
+              <input
+                class="form-control"
+                type="text"
+                v-model="list[idx]['refStid']"
+              />
             </td>
             <td>
-              <input class="form-control" type="text" v-model="swch5" />
+              <input
+                class="form-control"
+                type="text"
+                v-model="list[idx]['swch5']"
+              />
             </td>
             <td>
-              <input class="form-control" type="text" v-model="swch6" />
+              <input
+                class="form-control"
+                type="text"
+                v-model="list[idx]['swch6']"
+              />
             </td>
             <td>
-              <input class="form-control" type="text" v-model="swch7" />
+              <input
+                class="form-control"
+                type="text"
+                v-model="list[idx]['swch7']"
+              />
             </td>
             <td>
-              <input class="form-control" type="text" v-model="swch8" />
+              <input
+                class="form-control"
+                type="text"
+                v-model="list[idx]['swch8']"
+              />
             </td>
           </tr>
         </tbody>
@@ -81,6 +101,7 @@ export default {
     return {
       pjid: "",
       stid: "",
+      list: [],
       refStid: null,
       swch5: null,
       swch6: null,
@@ -109,7 +130,7 @@ export default {
           url: this.url,
           params: {
             pjid: this.pjid,
-            stid: this.stid,
+            stid: this.filterString(this.stid),
           },
         })
           .then((res) => {
@@ -118,6 +139,17 @@ export default {
               this.table = "d-none";
             } else {
               this.show = res.data;
+              for (let i in res.data) {
+                this.list.push({
+                  stid: res.data[i]["STID"],
+                  refStid: null,
+                  swch5: null,
+                  swch6: null,
+                  swch7: null,
+                  swch8: null,
+                  status: null,
+                });
+              }
               this.table = "d-block";
               this.text = "d-none";
             }
@@ -126,33 +158,29 @@ export default {
       }
     },
     sumbit() {
-      if (!this.refStid) {
-        alert("請輸入參考STID");
-      } else {
-        axios({
-          method: "POST",
-          url: this.url,
-          data: {
-            stid: this.stid,
-            status: this.status,
-            refStid: this.filterString(this.refStid),
-            swch5: this.filterString(this.swch5),
-            swch6: this.filterString(this.swch6),
-            swch7: this.filterString(this.swch7),
-            swch8: this.filterString(this.swch8),
-          },
+      axios({
+        method: "POST",
+        url: this.url,
+        data: {
+          stid: this.stid,
+          status: this.status,
+          refStid: this.filterString(this.refStid),
+          swch5: this.filterString(this.swch5),
+          swch6: this.filterString(this.swch6),
+          swch7: this.filterString(this.swch7),
+          swch8: this.filterString(this.swch8),
+        },
+      })
+        .then((res) => {
+          console.log(res);
         })
-          .then((res) => {
-            console.log(res);
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      }
+        .catch((err) => {
+          console.log(err);
+        });
     },
     filterString(val) {
-      if (val === null) {
-        return val;
+      if (val === null || val === "") {
+        return null;
       } else {
         return val
           .trim()
