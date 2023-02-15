@@ -158,18 +158,22 @@ export default {
       }
     },
     sumbit() {
+      //change FP?
+      const postData = this.list.map((el) => {
+        return {
+          stid: el.stid,
+          status: el.status,
+          refStid: this.filterString(el.refStid),
+          swch5: this.filterString(el.swch5),
+          swch6: this.filterString(el.swch6),
+          swch7: this.filterString(el.swch7),
+          swch8: this.filterString(el.swch8),
+        };
+      });
       axios({
         method: "POST",
         url: this.url,
-        data: {
-          stid: this.stid,
-          status: this.status,
-          refStid: this.filterString(this.refStid),
-          swch5: this.filterString(this.swch5),
-          swch6: this.filterString(this.swch6),
-          swch7: this.filterString(this.swch7),
-          swch8: this.filterString(this.swch8),
-        },
+        data: postData,
       })
         .then((res) => {
           console.log(res);
