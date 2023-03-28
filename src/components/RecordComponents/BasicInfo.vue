@@ -90,15 +90,15 @@ export default {
           Temp: "",
           Hum: "",
         },
-        Weather: "",//天氣
-        Type: "",//設備型號
+        Weather: "", //天氣
+        Type: "", //設備型號
       },
       TypeData: [],
     };
   },
   mounted() {
     this.getForm();
-    console.log("basic=", this.requestData);
+    console.log("basicOtherData", this.basicOtherData);
     axios
       .get(CompanyProduct, {
         params: {
@@ -114,6 +114,7 @@ export default {
     requestData: {
       handler(val) {
         if (Object.keys(val).length !== 0) {
+          console.log("Watch RequestData =>", val);
           this.basicOtherData["text"].Name = val.Name;
           this.basicOtherData["text"].IIT = val.IIT;
           this.basicOtherData["text"].StartTime = val.StartTime;

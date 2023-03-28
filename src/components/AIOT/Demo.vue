@@ -94,6 +94,7 @@
 </template>
 
 <script>
+import vue from "vue";
 import axios from "axios";
 import { Decrypt } from "@/API/AES";
 export default {
@@ -111,7 +112,10 @@ export default {
       table: "d-none",
       text: "d-none",
       show: null,
-      url: "http://localhost:3000/api_AIOT",
+      url:
+        process.env.NODE_ENV === "development"
+          ? "http://localhost:3000/api_V2/AIOT"
+          : "https://www.jsene.com/iotcentral/api_V2/AIOT",
       ProjectData: JSON.parse(
         Decrypt(localStorage.getItem("AccountInfo"))
       ).ProjectPermissions.split(","),
@@ -128,6 +132,9 @@ export default {
         axios({
           method: "GET",
           url: this.url,
+          headers: {
+            JSESSIONID: vue.$cookies.get("JSESSIONID"),
+          },
           params: {
             pjid: this.pjid,
             stid: this.filterString(this.stid),
@@ -138,18 +145,20 @@ export default {
               this.text = "d-block";
               this.table = "d-none";
             } else {
+              let datas = [];
               this.show = res.data;
               for (let i in res.data) {
-                this.list.push({
+                datas.push({
                   stid: res.data[i]["STID"],
                   refStid: null,
                   swch5: null,
                   swch6: null,
                   swch7: null,
                   swch8: null,
-                  status: null,
+                  status: res.data[i]["actSWOnLine"],
                 });
               }
+              this.list = datas;
               this.table = "d-block";
               this.text = "d-none";
             }
@@ -173,6 +182,9 @@ export default {
       axios({
         method: "POST",
         url: this.url,
+        headers: {
+          JSESSIONID: vue.$cookies.get("JSESSIONID"),
+        },
         data: postData,
       })
         .then((res) => {
