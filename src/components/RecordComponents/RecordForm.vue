@@ -134,7 +134,7 @@ export default {
         this.requestData = res.data[0];
         console.log(res)
         if (res.data[0].ActionType !== "Exist") {
-          // alert("此表單已建立過");
+          // alert("此表單已建立過"); 
           // this.$router.push("iotData");
         } else {
         }
